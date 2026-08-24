@@ -1,20 +1,67 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Chandan Kumar — Personal Portfolio (aersews)
 
-# Run and deploy your AI Studio app
+Interactive personal site and portfolio for Chandan Kumar (aersews): AI projects, full-stack builds, design work, research, and videos. Built as a single-page app with a custom WebGL/3D hero, motion design, and a contact form.
 
-This contains everything you need to run your app locally.
+Live site: https://aersews.in
 
-View your app in AI Studio: https://ai.studio/apps/cae2a0e2-0c53-4f25-891e-c8ac80952492
+## Tech Stack
 
-## Run Locally
+- **Vite 6** + **React 19** + **TypeScript**
+- **Tailwind CSS v4** (`@tailwindcss/vite`)
+- **three** / WebGL for the 3D canvas (`PolymathCanvas`)
+- **motion** for animation, **lucide-react** for icons, **canvas-confetti** for effects
+- Deployed as a static site on **Vercel**
 
-**Prerequisites:**  Node.js
+## Getting Started
 
+Prerequisites: Node.js 18+ (npm).
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm install
+npm run dev      # local dev server on http://localhost:3000
+```
+
+Other scripts:
+
+```bash
+npm run build    # production build → dist/
+npm run preview  # preview the production build
+npm run lint     # type-check with tsc --noEmit
+```
+
+## Environment Variables
+
+Copy `.env.example` to `.env.local` and fill in as needed:
+
+| Variable                    | Required | Description                                                                 |
+|-----------------------------|----------|-----------------------------------------------------------------------------|
+| `VITE_CONTACT_FORM_ENDPOINT`| No       | Formspree POST URL (e.g. `https://formspree.io/f/xxxx`). If unset, the contact form falls back to opening the visitor's mail client. |
+
+> Secrets are git-ignored (`.env*` is in `.gitignore`). Only `.env.example` is committed.
+
+## Deployment (Vercel)
+
+This repo is configured for Vercel via `vercel.json`:
+
+- **Build command:** `vite build`
+- **Output directory:** `dist`
+- **SPA fallback:** all routes rewrite to `index.html`
+
+To deploy: import the GitHub repo in the Vercel dashboard, set `VITE_CONTACT_FORM_ENDPOINT` if you want Formspree submissions, and deploy. Pushing to `main` triggers automatic redeploys.
+
+## Project Structure
+
+```
+src/
+  main.tsx                 # app entry
+  App.tsx                  # page composition
+  index.css                # global styles (Tailwind)
+  data/portfolioData.ts    # content/data
+  components/              # sections (Hero, Navbar, Footer, Contact, …) + canvas
+  components/canvas/       # WebGL / three.js canvas
+  utils/sound.ts           # audio helpers
+```
+
+## License
+
+Personal project. All rights reserved.
