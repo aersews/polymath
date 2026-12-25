@@ -1,55 +1,172 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chandan Kumar — developer, designer, and general curious person</title>
-    <meta name="description" content="Chandan Kumar (aersews) — a CS-AI student who builds AI tools, full-stack apps, and designs interfaces, and makes videos about what he learns along the way." />
-    <meta name="keywords" content="Chandan Kumar, aersews, aiwithaersews, AI Engineer, Full Stack Developer, UI UX Designer, Langwizz, Concrete Crack Detection Research" />
+    <title>Chandan Kumar — App, AI &amp; Web Developer | aersews.in</title>
+    <meta
+      name="description"
+      content="Chandan Kumar (aersews) — freelance AI developer, Flutter developer in India, computer vision developer in Bihar, and website developer for startups."
+    />
     <meta name="author" content="Chandan Kumar" />
-    <link rel="canonical" href="https://aersews.in" />
+    <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://aersews.in/" />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Favicons & Web Manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://aersews.in" />
-    <meta property="og:title" content="Chandan Kumar — developer, designer, and general curious person" />
-    <meta property="og:description" content="The personal site of Chandan Kumar: AI projects, full-stack builds, design work, research, and videos about the stuff he's figuring out." />
+    <meta property="og:url" content="https://aersews.in/" />
+    <meta property="og:title" content="Chandan Kumar — App, AI &amp; Web Developer" />
+    <meta
+      property="og:description"
+      content="I build apps, AI tools and websites for founders and businesses in India and worldwide. Fast, tested and explained in plain language."
+    />
+    <meta property="og:image" content="https://aersews.in/og/home.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Chandan Kumar — App, AI and Web Developer (aersews.in)" />
     <meta property="og:site_name" content="aersews.in" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://aersews.in" />
-    <meta property="twitter:title" content="Chandan Kumar — developer, designer, and general curious person" />
-    <meta property="twitter:description" content="The personal site of Chandan Kumar: AI projects, full-stack builds, design work, research, and videos about the stuff he's figuring out." />
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://aersews.in/" />
+    <meta name="twitter:title" content="Chandan Kumar — App, AI &amp; Web Developer" />
+    <meta
+      name="twitter:description"
+      content="I build apps, AI tools and websites for founders and businesses in India and worldwide. Fast, tested and explained in plain language."
+    />
+    <meta name="twitter:image" content="https://aersews.in/og/home.png" />
+    <meta name="twitter:image:alt" content="Chandan Kumar — App, AI and Web Developer (aersews.in)" />
 
-    <!-- Fonts: Syne (Display) + Plus Jakarta Sans (Body) + JetBrains Mono (Tech/Code) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Preload self-hosted above-the-fold variable fonts -->
+    <link
+      rel="preload"
+      href="/fonts/plus-jakarta-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/fraunces-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
 
-    <!-- Structured Data (JSON-LD) -->
+    <!-- Preload LCP portrait -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/chandan-640.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+
+    <!-- External anti-flash theme initializer (keeps CSP script-src strictly 'self') -->
+    <script src="/theme-init.js"></script>
+
+    <!-- Structured Data (JSON-LD) — no fake AggregateRating -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Chandan Kumar",
-      "alternateName": ["aersews", "aiwithaersews"],
-      "url": "https://aersews.in",
-      "jobTitle": "Polymath, AI Engineer, Full-Stack Developer & Designer",
-      "description": "B.Tech CSE-AI student, researcher, builder, and creator exploring the boundless intersections of software, artificial intelligence, product design, and creative storytelling.",
-      "sameAs": [
-        "https://youtube.com/@aiwithaersews",
-        "https://github.com/aersews",
-        "https://twitter.com/aersews",
-        "https://instagram.com/aersews",
-        "https://linkedin.com/in/aersews"
-      ]
-    }
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://aersews.in/#person",
+            "name": "Chandan Kumar",
+            "alternateName": ["KRC", "aersews"],
+            "url": "https://aersews.in/",
+            "email": "mailto:chandan.cse.ai@gmail.com",
+            "image": "https://aersews.in/images/chandan-800.jpg",
+            "jobTitle": "Freelance App, AI & Web Developer",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Motihari",
+              "addressRegion": "Bihar",
+              "addressCountry": "IN"
+            },
+            "sameAs": [
+              "https://github.com/aersews",
+              "https://in.linkedin.com/in/aersews",
+              "https://youtube.com/@aiwithaersews",
+              "https://x.com/aersews",
+              "https://instagram.com/aersews"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://aersews.in/#website",
+            "url": "https://aersews.in/",
+            "name": "aersews.in",
+            "publisher": { "@id": "https://aersews.in/#person" }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://aersews.in/#service",
+            "name": "Chandan Kumar — Software, AI & Web Development",
+            "url": "https://aersews.in/",
+            "provider": { "@id": "https://aersews.in/#person" },
+            "areaServed": ["IN", "Worldwide"],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Services",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Mobile and web apps",
+                    "description": "Cross-platform Flutter apps, native Android (Kotlin/Compose), React/Next.js and Node.js/MongoDB web applications."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "AI and automation",
+                    "description": "Computer vision prototypes, ML models, on-device export (TFLite/ONNX), LLM integrations and Python workflow automation."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Websites, online stores and SEO",
+                    "description": "Fast WordPress and custom React/Next.js websites, storefronts and technical SEO."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "UI/UX and brand design",
+                    "description": "Figma interfaces, responsive layouts, logos, product graphics and ebook design."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Video and YouTube editing",
+                    "description": "Clean edits, captions, thumbnails and channel visuals for creators and product explainers."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
     </script>
   </head>
-  <body class="bg-neutral-950 text-neutral-100 font-sans antialiased selection:bg-amber-500/20 selection:text-amber-200 overflow-x-hidden">
+  <body class="bg-[var(--bg)] text-[var(--ink)] font-sans antialiased overflow-x-clip">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

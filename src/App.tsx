@@ -1,129 +1,129 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
-import React, { useState, useEffect } from 'react';
-import { Navbar } from './components/Navbar';
-import { CustomCursor } from './components/CustomCursor';
-import { PolymathCanvas } from './components/canvas/PolymathCanvas';
-import { HeroSection } from './components/HeroSection';
-import { PersonalIdentity } from './components/PersonalIdentity';
-import { PolymathEcosystem } from './components/PolymathEcosystem';
-import { FeaturedProjectLangwizz } from './components/FeaturedProjectLangwizz';
-import { ExperimentalLab } from './components/ExperimentalLab';
-import { ResearchSection } from './components/ResearchSection';
-import { TheInputSection } from './components/TheInputSection';
-import { DesignCraftSection } from './components/DesignCraftSection';
-import { ThinkingProcess } from './components/ThinkingProcess';
-import { CreatorSection } from './components/CreatorSection';
-import { TimelineSection } from './components/TimelineSection';
-import { WhatsNextSection } from './components/WhatsNextSection';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Header } from './components/Header';
+import { Footer } from './components/Footer';
+import { Hero } from './components/Hero';
+import { ProofStrip } from './components/ProofStrip';
+import { ServicesSection } from './components/ServicesSection';
+import { WorkSection } from './components/WorkSection';
+import { ProcessSection } from './components/ProcessSection';
+import { AboutSection } from './components/AboutSection';
+import { CredentialsSection } from './components/CredentialsSection';
+import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
-import { FooterSection } from './components/FooterSection';
+import { getCaseStudyBySlug } from './content/projects';
+import { PROFILE } from './content/profile';
+import { applyTheme, getInitialTheme, type Theme } from './lib/theme';
+import { useRoute } from './lib/router';
+
+const CaseStudyPage = lazy(() =>
+  import('./pages/CaseStudyPage').then((mod) => ({ default: mod.CaseStudyPage })),
+);
+
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((mod) => ({ default: mod.NotFoundPage })),
+);
+
+const HOME_TITLE = 'Chandan Kumar — App, AI & Web Developer | aersews.in';
+const HOME_DESCRIPTION =
+  'I build apps, AI tools and websites for founders and businesses in India and worldwide. Fast, tested and explained in plain language.';
 
 export default function App() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
-  const [activeSection, setActiveSection] = useState<string>('hero');
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const route = useRoute();
 
-  // Initialize theme from storage or system preference
   useEffect(() => {
-    const savedTheme = localStorage.getItem('ck_portfolio_theme') as 'dark' | 'light' | null;
-    if (savedTheme) {
-      setTheme(savedTheme);
-      document.documentElement.classList.toggle('light', savedTheme === 'light');
-      document.documentElement.classList.toggle('dark', savedTheme === 'dark');
-    }
-  }, []);
+    applyTheme(theme);
+  }, [theme]);
 
-  const toggleTheme = () => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(nextTheme);
-    localStorage.setItem('ck_portfolio_theme', nextTheme);
-    document.documentElement.classList.toggle('light', nextTheme === 'light');
-    document.documentElement.classList.toggle('dark', nextTheme === 'dark');
+  // Keep per-route <title> and meta description in sync during client navigation
+  useEffect(() => {
+    let title = HOME_TITLE;
+    let description = HOME_DESCRIPTION;
+
+    if (route.kind === 'project') {
+      const study = getCaseStudyBySlug(route.slug);
+      if (study) {
+        title = study.seoTitle;
+        description = study.seoDescription;
+      } else {
+        title = `Page not found | ${PROFILE.domain}`;
+        description = HOME_DESCRIPTION;
+      }
+    } else if (route.kind === 'not-found') {
+      title = `Page not found | ${PROFILE.domain}`;
+    }
+
+    document.title = title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', description);
+    }
+  }, [route]);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
-  // Section observer for dynamic nav highlighting
-  useEffect(() => {
-    const sectionIds = [
-      'hero',
-      'manifesto',
-      'polymath',
-      'langwizz',
-      'lab',
-      'research',
-      'the-input',
-      'design-craft',
-      'thinking',
-      'creator',
-      'evolution',
-      'whats-next',
-      'connect',
-    ];
-
-    const observers: IntersectionObserver[] = [];
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActiveSection(id);
-            }
-          });
-        },
-        { threshold: 0.25 }
+  const renderMain = () => {
+    if (route.kind === 'home') {
+      return (
+        <>
+          <Hero />
+          <ProofStrip />
+          <ServicesSection />
+          <WorkSection />
+          <ProcessSection />
+          <AboutSection />
+          <CredentialsSection />
+          <FaqSection />
+          <ContactSection />
+        </>
       );
+    }
 
-      observer.observe(el);
-      observers.push(observer);
-    });
+    if (route.kind === 'project') {
+      const study = getCaseStudyBySlug(route.slug);
+      if (study) {
+        return (
+          <Suspense
+            fallback={
+              <div className="mx-auto max-w-[960px] px-5 py-20 text-sm text-[var(--ink-muted)] sm:px-8">
+                Loading case study...
+              </div>
+            }
+          >
+            <CaseStudyPage study={study} />
+          </Suspense>
+        );
+      }
+    }
 
-    return () => {
-      observers.forEach((obs) => obs.disconnect());
-    };
-  }, []);
+    return (
+      <Suspense
+        fallback={
+          <div className="mx-auto max-w-[720px] px-5 py-20 text-sm text-[var(--ink-muted)] sm:px-8">
+            Loading...
+          </div>
+        }
+      >
+        <NotFoundPage />
+      </Suspense>
+    );
+  };
 
   return (
-    <div className={`min-h-screen relative selection:bg-amber-500/20 selection:text-amber-300 ${
-      theme === 'dark' ? 'bg-[#0a0a0c] text-[#f3f3f6]' : 'bg-[#fbfbfa] text-[#151518]'
-    }`}>
-      {/* Background Interactive 3D WebGL Polymath Universe */}
-      <PolymathCanvas theme={theme} />
+    <div id="top" className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--ink)]">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
 
-      {/* Subtle Desktop Precision Custom Cursor */}
-      <CustomCursor />
+      <Header />
 
-      {/* Primary Floating Editorial Navigation */}
-      <Navbar
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        activeSection={activeSection}
-      />
-
-      {/* Storytelling Canvas */}
-      <main className="relative z-10">
-        <HeroSection />
-        <PersonalIdentity />
-        <PolymathEcosystem />
-        <FeaturedProjectLangwizz />
-        <ExperimentalLab />
-        <ResearchSection />
-        <TheInputSection />
-        <DesignCraftSection />
-        <ThinkingProcess />
-        <CreatorSection />
-        <TimelineSection />
-        <WhatsNextSection />
-        <ContactSection />
+      <main id="main" className="flex-1">
+        {renderMain()}
       </main>
 
-      {/* Editorial Footer */}
-      <FooterSection />
+      <Footer theme={theme} onToggleTheme={handleToggleTheme} />
     </div>
   );
 }

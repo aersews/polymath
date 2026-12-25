@@ -1,67 +1,47 @@
-# Chandan Kumar — Personal Portfolio (aersews)
+# Chandan Kumar — Portfolio (`aersews.in`)
 
-Interactive personal site and portfolio for Chandan Kumar (aersews): AI projects, full-stack builds, design work, research, and videos. Built as a single-page app with a custom WebGL/3D hero, motion design, and a contact form.
+Fast, honest freelancer portfolio and case-study site for Chandan Kumar (`@aersews`), built with Vite 6, React 19, TypeScript (strict), Tailwind CSS v4, self-hosted variable fonts, and build-time static HTML pre-rendering.
 
-Live site: https://aersews.in
-
-## Tech Stack
-
-- **Vite 6** + **React 19** + **TypeScript**
-- **Tailwind CSS v4** (`@tailwindcss/vite`)
-- **three** / WebGL for the 3D canvas (`PolymathCanvas`)
-- **motion** for animation, **lucide-react** for icons, **canvas-confetti** for effects
-- Deployed as a static site on **Vercel**
-
-## Getting Started
-
-Prerequisites: Node.js 18+ (npm).
+## Quick start
 
 ```bash
 npm install
-npm run dev      # local dev server on http://localhost:3000
+npm run dev      # http://localhost:3000
+npm run lint     # strict tsc --noEmit
+npm run build    # vite build + static HTML pre-render (dist/)
 ```
 
-Other scripts:
+## Updating content without touching components
+
+All copy, links, availability, services, FAQs, credentials, and case studies live in `src/content/`:
+
+- **Availability, reply time, email, WhatsApp, booking link, payment terms:** edit `src/content/profile.ts`
+- **Services (max 5, ranked by proof):** edit `src/content/services.ts`
+- **Proof strip, education, publications, awards:** edit `src/content/credentials.ts`
+- **FAQ:** edit `src/content/faq.ts`
+- **Add or edit a case study:** edit/create a file in `src/content/projects/`, export it in `src/content/projects/index.ts`, add its route metadata in `scripts/prerender.mjs` and `public/sitemap.xml`, and add a 1200×630 card in `public/og/<slug>.png`
+
+To swap in real project screenshots later, place optimized WebP files in `public/images/` and render them inside `src/components/ProjectCover.tsx` (keep explicit `width`/`height` and `loading="lazy"`).
+
+## Contact form setup (Formspree or Resend)
+
+Copy `.env.example` to `.env.local` (or set env vars in Vercel):
+
+1. **Formspree (simplest):** set `VITE_CONTACT_FORM_ENDPOINT=https://formspree.io/f/your-id`.
+2. **Vercel serverless + Resend (`api/contact.ts`):** set `VITE_CONTACT_FORM_ENDPOINT=/api/contact` plus server-side `RESEND_API_KEY`, `CONTACT_TO_EMAIL=chandan.cse.ai@gmail.com`, and `CONTACT_FROM_EMAIL`. Optionally set `TURNSTILE_SECRET_KEY`.
+3. **If unset:** the form opens the visitor's email client pre-filled to `chandan.cse.ai@gmail.com`.
+
+## Analytics (optional, privacy-friendly)
+
+No Google Tag Manager or tracking scripts ship by default. If you want lightweight analytics, add a single deferred Plausible or Umami script to `index.html` (CSP in `vercel.json` already allows `https://plausible.io`).
+
+## Deploying on Vercel (`portfolio-v2` branch)
 
 ```bash
-npm run build    # production build → dist/
-npm run preview  # preview the production build
-npm run lint     # type-check with tsc --noEmit
+git checkout -b portfolio-v2
+git add .
+git commit -m "Rebuild aersews.in portfolio v2"
+git push -u origin portfolio-v2
 ```
 
-## Environment Variables
-
-Copy `.env.example` to `.env.local` and fill in as needed:
-
-| Variable                    | Required | Description                                                                 |
-|-----------------------------|----------|-----------------------------------------------------------------------------|
-| `VITE_CONTACT_FORM_ENDPOINT`| No       | Formspree POST URL (e.g. `https://formspree.io/f/xxxx`). If unset, the contact form falls back to opening the visitor's mail client. |
-
-> Secrets are git-ignored (`.env*` is in `.gitignore`). Only `.env.example` is committed.
-
-## Deployment (Vercel)
-
-This repo is configured for Vercel via `vercel.json`:
-
-- **Build command:** `vite build`
-- **Output directory:** `dist`
-- **SPA fallback:** all routes rewrite to `index.html`
-
-To deploy: import the GitHub repo in the Vercel dashboard, set `VITE_CONTACT_FORM_ENDPOINT` if you want Formspree submissions, and deploy. Pushing to `main` triggers automatic redeploys.
-
-## Project Structure
-
-```
-src/
-  main.tsx                 # app entry
-  App.tsx                  # page composition
-  index.css                # global styles (Tailwind)
-  data/portfolioData.ts    # content/data
-  components/              # sections (Hero, Navbar, Footer, Contact, …) + canvas
-  components/canvas/       # WebGL / three.js canvas
-  utils/sound.ts           # audio helpers
-```
-
-## License
-
-Personal project. All rights reserved.
+Open a Pull Request on GitHub from `portfolio-v2` into `main`. Vercel builds `npm run build`, publishes `dist/` with security headers and immutable caching from `vercel.json`, strips `dist/assets/aistudio/`, and serves true HTTP 404 via `dist/404.html`.
