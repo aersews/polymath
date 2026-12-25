@@ -2,14 +2,16 @@ import type { CaseStudy } from '../types';
 
 export const drishtiMitra: CaseStudy = {
   slug: 'drishti-mitra',
-  index: '01',
+  index: '02',
   title: 'Drishti Mitra',
   headline: 'Spoken help for blind and low-vision users, without the internet.',
   subtitle: 'Offline, voice-first assistive Android prototype with Hindi and English speech.',
   category: 'Mobile & On-Device AI',
   year: '2026',
   status: 'Prototype',
+  statusTag: 'Prototype',
   statusDetail: 'Working prototype, not validated in the field · Startup Bihar final round (30 Nov 2026)',
+  benefitLine: 'Spoken help for blind and low-vision users, without the internet.',
   role: 'Co-founder & Android / On-Device ML Developer',
   stack: [
     'Kotlin',

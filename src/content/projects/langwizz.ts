@@ -2,13 +2,15 @@ import type { CaseStudy } from '../types';
 
 export const langwizz: CaseStudy = {
   slug: 'langwizz',
-  index: '04',
+  index: '05',
   title: 'Langwizz',
   subtitle: 'Flutter language-learning app with real-time chat and calls',
   category: 'Mobile & Full-Stack App',
   year: '2025–2026',
   status: 'Working build',
+  statusTag: 'Working build',
   statusDetail: 'Working build · not published on app stores',
+  benefitLine: 'Language learning through live human conversation alongside structured practice.',
   role: 'Solo Mobile & Backend Developer',
   stack: [
     'Flutter',

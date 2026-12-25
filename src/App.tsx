@@ -115,7 +115,7 @@ export default function App() {
           <ProofStrip />
           <WorkSection />
           <VisionDemoSection onGetQuote={(topic) => scrollToEnquiry(topic, 'vision_demo')} />
-          <ServicesSection />
+          <ServicesSection onAskAboutService={(topic) => scrollToEnquiry(topic, 'service')} />
           <ProcessSection />
           <PackagesSection onSelectPackage={(topic) => scrollToEnquiry(topic, 'package')} />
           <AboutSection />

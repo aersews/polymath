@@ -108,20 +108,20 @@ const homeFallback = `<main style="max-width:960px;margin:0 auto;padding:48px 20
   </p>
   <h2>Selected work</h2>
   <ul>
-    <li><a href="/work/drishti-mitra">Drishti Mitra</a> — Offline assistive Android prototype. Prototype only; no clinical or field validation claimed.</li>
-    <li><a href="/work/seebetter">SeeBetter</a> — Diabetic retinopathy screening prototype. Internal evaluation only (APTOS n = 732, AUC 0.979); not clinically validated.</li>
-    <li><a href="/work/crack-detection">Concrete Crack Detection</a> — NCACE-2026 Best Paper comparing MobileNetV2, TinyCNN, and EfficientNetB0. Later self-audit identified possible train/test split overlap.</li>
-    <li><a href="/work/langwizz">Langwizz</a> — Flutter language-learning app with Node.js/MongoDB backend. Working build only; not on app stores.</li>
-    <li><a href="/work/startup-junction">Startup Junction</a> — Live React, TypeScript, Firebase and Gemini API web platform at startup-junction.in.</li>
+    <li><a href="/work/startup-junction">Startup Junction</a> — Live web app. Helps engineering students explore startup opportunities, share ideas, and find early collaborators. <a href="https://startup-junction.in">Visit live site</a></li>
+    <li><a href="/work/drishti-mitra">Drishti Mitra</a> — Prototype. Spoken help for blind and low-vision users, without the internet.</li>
+    <li><a href="/work/seebetter">SeeBetter</a> — Prototype, not clinically validated. Early screening support for diabetic eye disease.</li>
+    <li><a href="/work/crack-detection">Concrete Crack Detection</a> — Research paper. Finding cracks in concrete from photos.</li>
+    <li><a href="/work/langwizz">Langwizz</a> — Working build. Language learning through live human conversation alongside structured practice.</li>
   </ul>
   <h2>See what I build</h2>
   <p>Try a lightweight on-device object detector powered by MediaPipe and EfficientDet-Lite with optional English or Hindi speech and live captions. Your camera stays on your device. Want AI like this in your product? <a href="/#contact">Get a quote</a>.</p>
   <h2>What do you need?</h2>
   <ul>
-    <li><strong>An app:</strong> Android and web apps your customers can actually use (Flutter, React, Next.js, Node.js).</li>
-    <li><strong>AI and automation:</strong> Let software do the looking, sorting and repeating (computer vision, ML, LLM tools, workflows).</li>
-    <li><strong>A website or store:</strong> A fast site that explains what you sell and gets you enquiries (websites, online stores, SEO).</li>
-    <li>Also: UI/UX and brand design.</li>
+    <li><strong>An app:</strong> Android and web apps your customers can actually use (Flutter, React, Next.js, Node.js). <a href="/#contact">Ask about this</a></li>
+    <li><strong>AI and automation:</strong> Let software do the looking, sorting and repeating (computer vision, ML, LLM tools, workflows). <a href="/#contact">Ask about this</a></li>
+    <li><strong>A website or store:</strong> A fast site that explains what you sell and gets you enquiries (websites, online stores, SEO). <a href="/#contact">Ask about this</a></li>
+    <li>Also: UI/UX and brand design. <a href="/#contact">Ask about this</a></li>
   </ul>
   <h2>How it works</h2>
   <ol>
@@ -130,12 +130,6 @@ const homeFallback = `<main style="max-width:960px;margin:0 auto;padding:48px 20
     <li>I build and show you progress.</li>
     <li>We test and launch.</li>
   </ol>
-  <h2>Packages</h2>
-  <ul>
-    <li>Website — Quoted to your scope</li>
-    <li>App — Quoted to your scope</li>
-    <li>AI tool — Quoted to your scope</li>
-  </ul>
   <h2>About</h2>
   <p>I'm a B.Tech CSE (AI) student at Motihari College of Engineering with a diploma in Electrical Engineering, and the founder of Buying Prompts, an AI prompt marketplace running since 2023.</p>
   <h2>Contact</h2>

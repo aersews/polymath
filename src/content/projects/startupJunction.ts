@@ -2,13 +2,16 @@ import type { CaseStudy } from '../types';
 
 export const startupJunction: CaseStudy = {
   slug: 'startup-junction',
-  index: '05',
+  index: '01',
   title: 'Startup Junction',
   subtitle: 'Web platform connecting engineering students with startup ideas and founders',
   category: 'Web App & Full-Stack',
   year: '2026',
   status: 'Live web app',
+  statusTag: 'Live web app',
   statusDetail: 'Live at startup-junction.in · student platform',
+  benefitLine: 'Helps engineering students explore startup opportunities, share ideas, and find early collaborators.',
+  liveUrl: 'https://startup-junction.in',
   role: 'Creator & Full-Stack Developer',
   stack: ['React', 'TypeScript', 'Vite', 'Firebase', 'Gemini API'],
   summary:

@@ -6,15 +6,15 @@ import { langwizz } from './langwizz';
 import { startupJunction } from './startupJunction';
 
 /**
- * Ordered exactly for Selected Work on the homepage:
- * Drishti Mitra, SeeBetter, Crack Detection, Langwizz, Startup Junction.
+ * Ordered for Selected Work on the homepage:
+ * Startup Junction first, followed by Drishti Mitra, SeeBetter, Crack Detection, Langwizz.
  */
 export const CASE_STUDIES: readonly CaseStudy[] = [
+  startupJunction,
   drishtiMitra,
   seebetter,
   crackDetection,
   langwizz,
-  startupJunction,
 ];
 
 export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {

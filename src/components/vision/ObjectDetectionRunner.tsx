@@ -75,16 +75,19 @@ export default function ObjectDetectionRunner({ sectionRef }: ObjectDetectionRun
   const languageRef = useRef<DemoLanguage>('en');
   const speakEnabledRef = useRef<boolean>(false);
 
+  const hasSamplePhotos = VISION_DEMO_CONFIG.samplePhotos.length > 0;
+
   const [mode, setMode] = useState<RunnerMode>('idle');
   const [statusMessage, setStatusMessage] = useState<string>(
-    'Choose "Use my camera" or "Use a sample photo" to begin. Your camera stays on your device.',
+    hasSamplePhotos
+      ? 'Choose "Use my camera" or "Use a sample photo" to begin. Your camera stays on your device.'
+      : 'Tap "Use my camera" to begin. Your camera stays on your device.',
   );
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [language, setLanguage] = useState<DemoLanguage>('en');
   const [speakEnabled, setSpeakEnabled] = useState<boolean>(false);
   const [captions, setCaptions] = useState<readonly CaptionItem[]>([]);
   const [selectedSample, setSelectedSample] = useState<SamplePhoto | null>(null);
-  const [showSampleNotice, setShowSampleNotice] = useState<boolean>(false);
   const [speechAvailable] = useState<boolean>(() => isSpeechSupported());
 
   useEffect(() => {
@@ -305,7 +308,6 @@ export default function ObjectDetectionRunner({ sectionRef }: ObjectDetectionRun
   const handleStartCamera = useCallback(async () => {
     trackEvent('demo_start', { action: 'camera' });
     setErrorMessage('');
-    setShowSampleNotice(false);
     setSelectedSample(null);
 
     const supportError = getCameraSupportError();
@@ -373,22 +375,14 @@ export default function ObjectDetectionRunner({ sectionRef }: ObjectDetectionRun
   }, [ensureDetector, runVideoLoop, stopCamera]);
 
   const handleSamplePhotoClick = useCallback(() => {
+    if (VISION_DEMO_CONFIG.samplePhotos.length === 0) return;
     trackEvent('demo_start', { action: 'sample' });
     setErrorMessage('');
     stopCamera();
 
-    if (VISION_DEMO_CONFIG.samplePhotos.length === 0) {
-      setSelectedSample(null);
-      setShowSampleNotice(true);
-      setMode('idle');
-      setStatusMessage('No sample photos have been supplied yet.');
-      return;
-    }
-
     const first = VISION_DEMO_CONFIG.samplePhotos[0];
     if (first) {
       setSelectedSample(first);
-      setShowSampleNotice(false);
     }
   }, [stopCamera]);
 
@@ -500,15 +494,17 @@ export default function ObjectDetectionRunner({ sectionRef }: ObjectDetectionRun
             </button>
           )}
 
-          <button
-            type="button"
-            onClick={handleSamplePhotoClick}
-            disabled={mode === 'loading-model'}
-            className="btn-secondary"
-          >
-            <ImageIcon className="h-4 w-4" aria-hidden="true" />
-            <span>{VISION_DEMO_CONFIG.sampleLabel}</span>
-          </button>
+          {hasSamplePhotos && (
+            <button
+              type="button"
+              onClick={handleSamplePhotoClick}
+              disabled={mode === 'loading-model'}
+              className="btn-secondary"
+            >
+              <ImageIcon className="h-4 w-4" aria-hidden="true" />
+              <span>{VISION_DEMO_CONFIG.sampleLabel}</span>
+            </button>
+          )}
         </div>
 
         {/* Language + optional speech controls */}
@@ -578,7 +574,6 @@ export default function ObjectDetectionRunner({ sectionRef }: ObjectDetectionRun
               onClick={() => {
                 stopCamera();
                 setSelectedSample(photo);
-                setShowSampleNotice(false);
               }}
               className={`min-h-[36px] rounded-[var(--radius-sm)] border px-3 font-medium transition-colors ${
                 selectedSample?.id === photo.id
@@ -627,9 +622,7 @@ export default function ObjectDetectionRunner({ sectionRef }: ObjectDetectionRun
         {mode !== 'camera' && !selectedSample && (
           <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
             <p className="max-w-[46ch] text-base font-medium text-[var(--ink)]">
-              {showSampleNotice
-                ? 'No sample photos have been supplied yet. Add photos in the demo data file or tap "Use my camera".'
-                : statusMessage}
+              {statusMessage}
             </p>
             <p className="mt-2 text-sm text-[var(--ink-muted)]">
               {VISION_DEMO_CONFIG.privacyDetail}

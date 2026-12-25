@@ -2,14 +2,16 @@ import type { CaseStudy } from '../types';
 
 export const seebetter: CaseStudy = {
   slug: 'seebetter',
-  index: '02',
+  index: '03',
   title: 'SeeBetter',
   headline: 'Early screening support for diabetic eye disease.',
   subtitle: 'EfficientNet-B3 with an image-quality check, exported to ONNX and MATLAB/Simulink.',
   category: 'Computer Vision & Healthcare Research',
   year: '2026',
   status: 'Prototype',
+  statusTag: 'Prototype, not clinically validated',
   statusDetail: 'Prototype · internal APTOS test (n=732, AUC 0.979) · not clinically validated · not a medical device',
+  benefitLine: 'Early screening support for diabetic eye disease.',
   role: 'ML Developer & Systems Builder',
   stack: [
     'Python',

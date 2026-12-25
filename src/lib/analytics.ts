@@ -3,6 +3,7 @@ export type QuoteClickSource =
   | 'header_mobile'
   | 'hero'
   | 'vision_demo'
+  | 'service'
   | 'package'
   | 'case_study'
   | 'mobile_bar';

@@ -26,7 +26,11 @@ export interface CaseStudy {
   category: string;
   year: string;
   status: ProjectStatus;
+  /** Short status tag displayed on homepage work cards. Falls back to status. */
+  statusTag?: string;
   statusDetail: string;
+  /** Single concise benefit line displayed on homepage work cards. */
+  benefitLine?: string;
   role: string;
   stack: readonly string[];
   summary: string;
@@ -39,6 +43,8 @@ export interface CaseStudy {
   metrics: readonly ProjectMetric[];
   recognition?: string;
   limitation: string;
+  /** Optional live deployment URL shown as "Visit live site" on homepage cards. */
+  liveUrl?: string;
   links: readonly ProjectLink[];
   /** Optional real screenshot path (e.g., "/images/drishti-mitra.webp"). Hidden when unset. */
   screenshot?: string;
@@ -60,6 +66,7 @@ export interface ServiceItem {
   title: string;
   description: string;
   tools: string;
+  enquiryTopic: string;
 }
 
 export interface PackageItem {

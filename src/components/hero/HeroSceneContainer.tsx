@@ -5,22 +5,14 @@ import { SCENE_ITEMS, type SceneItemConfig, type SceneItemId } from './sceneItem
 
 const HeroScene3D = lazy(() => import('./HeroScene3D'));
 
-function checkWebGLAvailable(): boolean {
+type FallbackReason = 'reduced-motion' | 'no-webgl' | 'error' | 'context-lost';
+
+function hasWebGLInterface(): boolean {
   if (typeof document === 'undefined' || typeof window === 'undefined') return false;
-  try {
-    const canvas = document.createElement('canvas');
-    const gl =
-      canvas.getContext('webgl2') ||
-      canvas.getContext('webgl') ||
-      canvas.getContext('experimental-webgl');
-    if (!gl) return false;
-    if ('getExtension' in gl) {
-      (gl as WebGLRenderingContext).getExtension('WEBGL_lose_context')?.loseContext();
-    }
-    return true;
-  } catch {
-    return false;
-  }
+  return (
+    typeof window.WebGL2RenderingContext === 'function' ||
+    typeof window.WebGLRenderingContext === 'function'
+  );
 }
 
 function checkReducedMotion(): boolean {
@@ -38,6 +30,10 @@ class SceneErrorBoundary extends Component<
     return { hasError: true };
   }
 
+  componentDidCatch(error: unknown) {
+    console.warn('[HeroScene3D] Falling back to static image:', error);
+  }
+
   render() {
     if (this.state.hasError) {
       return this.props.fallback;
@@ -46,7 +42,7 @@ class SceneErrorBoundary extends Component<
   }
 }
 
-function StaticFallback({ hasError }: { hasError?: boolean }) {
+function StaticFallback({ reason }: { reason?: FallbackReason }) {
   return (
     <img
       src={fallbackWebp960}
@@ -59,7 +55,7 @@ function StaticFallback({ hasError }: { hasError?: boolean }) {
       decoding="async"
       fetchPriority="high"
       className="h-full w-full object-cover"
-      data-fallback-reason={hasError ? 'webgl-fallback' : undefined}
+      data-fallback-reason={reason}
     />
   );
 }
@@ -70,29 +66,25 @@ interface HeroSceneContainerProps {
 
 export function HeroSceneContainer({ theme }: HeroSceneContainerProps) {
   const [canMount3D, setCanMount3D] = useState(false);
-  const [contextLost, setContextLost] = useState(false);
+  const [fallbackReason, setFallbackReason] = useState<FallbackReason | undefined>(undefined);
   const [activeId, setActiveId] = useState<SceneItemId | null>(null);
 
-  // Lazy-mount the 3D scene after initial paint so headline & buttons never wait for Three.js
+  // Lazy-mount the 3D scene right after first paint so headline & buttons never wait for Three.js
   useEffect(() => {
-    if (checkReducedMotion() || !checkWebGLAvailable()) {
+    if (checkReducedMotion()) {
+      setFallbackReason('reduced-motion');
+      return;
+    }
+    if (!hasWebGLInterface()) {
+      setFallbackReason('no-webgl');
       return;
     }
 
-    const start = () => {
+    const timer = globalThis.setTimeout(() => {
+      setFallbackReason(undefined);
       setCanMount3D(true);
-    };
+    }, 60);
 
-    const win = window as Window & {
-      requestIdleCallback?: (cb: IdleRequestCallback, opts?: IdleRequestOptions) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-
-    if (typeof win.requestIdleCallback === 'function') {
-      const id = win.requestIdleCallback(start, { timeout: 600 });
-      return () => win.cancelIdleCallback?.(id);
-    }
-    const timer = globalThis.setTimeout(start, 120);
     return () => globalThis.clearTimeout(timer);
   }, []);
 
@@ -103,8 +95,12 @@ export function HeroSceneContainer({ theme }: HeroSceneContainerProps) {
     const onChange = () => {
       if (mq.matches) {
         setCanMount3D(false);
-      } else if (checkWebGLAvailable()) {
+        setFallbackReason('reduced-motion');
+      } else if (hasWebGLInterface()) {
+        setFallbackReason(undefined);
         setCanMount3D(true);
+      } else {
+        setFallbackReason('no-webgl');
       }
     };
     mq.addEventListener('change', onChange);
@@ -122,7 +118,7 @@ export function HeroSceneContainer({ theme }: HeroSceneContainerProps) {
     }
   }, []);
 
-  const showInteractive3D = canMount3D && !contextLost;
+  const showInteractive3D = canMount3D && fallbackReason !== 'context-lost';
 
   return (
     <div className="flex w-full flex-col gap-3">
@@ -132,19 +128,19 @@ export function HeroSceneContainer({ theme }: HeroSceneContainerProps) {
         aria-label="Interactive studio objects: Apps, Websites, AI, and Design"
       >
         {showInteractive3D ? (
-          <SceneErrorBoundary fallback={<StaticFallback hasError />}>
+          <SceneErrorBoundary fallback={<StaticFallback reason="error" />}>
             <Suspense fallback={<StaticFallback />}>
               <HeroScene3D
                 activeId={activeId}
                 onActiveChange={setActiveId}
                 onSelectService={scrollToService}
-                onContextLost={() => setContextLost(true)}
+                onContextLost={() => setFallbackReason('context-lost')}
                 theme={theme}
               />
             </Suspense>
           </SceneErrorBoundary>
         ) : (
-          <StaticFallback />
+          <StaticFallback reason={fallbackReason} />
         )}
       </div>
 

@@ -6,6 +6,11 @@ interface PackagesSectionProps {
 }
 
 export function PackagesSection({ onSelectPackage }: PackagesSectionProps) {
+  const hasAnyPrice = PACKAGES.some((pkg) => Boolean(pkg.startingPrice?.trim()));
+  if (!hasAnyPrice) {
+    return null;
+  }
+
   return (
     <section
       id="packages"

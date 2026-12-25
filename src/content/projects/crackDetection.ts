@@ -2,14 +2,16 @@ import type { CaseStudy } from '../types';
 
 export const crackDetection: CaseStudy = {
   slug: 'crack-detection',
-  index: '03',
+  index: '04',
   title: 'Concrete Crack Detection',
   headline: 'Finding cracks in concrete from photos.',
   subtitle: 'NCACE-2026 Best Paper comparing MobileNetV2, a small custom CNN, and EfficientNetB0.',
   category: 'Applied Research & Edge CV',
   year: '2026',
   status: 'Research paper',
+  statusTag: 'Research paper',
   statusDetail: 'Best Paper Award · NCACE-2026 (13–14 March 2026)',
+  benefitLine: 'Finding cracks in concrete from photos.',
   role: 'Co-author & ML Researcher',
   stack: [
     'Python',

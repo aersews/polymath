@@ -14,15 +14,11 @@ interface HeroScene3DProps {
   theme: 'light' | 'dark';
 }
 
-function detectSoftwareGl(): boolean {
-  if (typeof document === 'undefined') return false;
+function isSoftwareContext(gl: WebGLRenderingContext | WebGL2RenderingContext): boolean {
   try {
-    const gl = document.createElement('canvas').getContext('webgl2');
-    if (!gl) return true;
     const ext = gl.getExtension('WEBGL_debug_renderer_info');
     const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
     const gpu = String(gl.getParameter(param));
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
     return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
   } catch {
     return false;
@@ -192,8 +188,7 @@ export default function HeroScene3D({
   const sweepDoneRef = useRef(false);
   const [inView, setInView] = useState(true);
   const [pageVisible, setPageVisible] = useState(true);
-
-  const isSoftwareGl = useMemo(() => detectSoftwareGl(), []);
+  const [isSoftwareGl, setIsSoftwareGl] = useState(false);
 
   // Pause rendering whenever scrolled off-screen
   useEffect(() => {
@@ -265,15 +260,17 @@ export default function HeroScene3D({
       <Canvas
         frameloop={activeRendering ? 'always' : 'never'}
         dpr={isSoftwareGl ? 1 : [1, 2]}
-        shadows={!isSoftwareGl}
+        shadows={isSoftwareGl ? false : 'percentage'}
         camera={{ position: [0, 0, 5.4], fov: 40, near: 0.1, far: 40 }}
         gl={{
           antialias: !isSoftwareGl,
-          powerPreference: 'high-performance',
+          powerPreference: 'default',
+          failIfMajorPerformanceCaveat: false,
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1.05,
         }}
         onCreated={({ gl }) => {
+          setIsSoftwareGl(isSoftwareContext(gl.getContext()));
           const canvas = gl.domElement;
           const handleLost = (e: Event) => {
             e.preventDefault();
