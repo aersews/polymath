@@ -6,11 +6,11 @@
     <title>Chandan Kumar — App, AI &amp; Web Developer | aersews.in</title>
     <meta
       name="description"
-      content="Chandan Kumar (aersews) — freelance AI developer, Flutter developer in India, computer vision developer in Bihar, and website developer for startups."
+      content="I build apps, AI tools and websites for founders and businesses. Tell me what you need and get a fixed-scope quote within 24 hours."
     />
     <meta name="author" content="Chandan Kumar" />
-    <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F4F6F5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F1318" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://aersews.in/" />
 
     <!-- Favicons & Web Manifest -->
@@ -25,7 +25,7 @@
     <meta property="og:title" content="Chandan Kumar — App, AI &amp; Web Developer" />
     <meta
       property="og:description"
-      content="I build apps, AI tools and websites for founders and businesses in India and worldwide. Fast, tested and explained in plain language."
+      content="I build apps, AI tools and websites for founders and businesses. Tell me what you need and get a fixed-scope quote within 24 hours."
     />
     <meta property="og:image" content="https://aersews.in/og/home.png" />
     <meta property="og:image:width" content="1200" />
@@ -39,40 +39,15 @@
     <meta name="twitter:title" content="Chandan Kumar — App, AI &amp; Web Developer" />
     <meta
       name="twitter:description"
-      content="I build apps, AI tools and websites for founders and businesses in India and worldwide. Fast, tested and explained in plain language."
+      content="I build apps, AI tools and websites for founders and businesses. Tell me what you need and get a fixed-scope quote within 24 hours."
     />
     <meta name="twitter:image" content="https://aersews.in/og/home.png" />
     <meta name="twitter:image:alt" content="Chandan Kumar — App, AI and Web Developer (aersews.in)" />
 
-    <!-- Preload self-hosted above-the-fold variable fonts -->
-    <link
-      rel="preload"
-      href="/fonts/plus-jakarta-sans-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/fraunces-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-
-    <!-- Preload LCP portrait -->
-    <link
-      rel="preload"
-      as="image"
-      href="/images/chandan-640.webp"
-      type="image/webp"
-      fetchpriority="high"
-    />
-
     <!-- External anti-flash theme initializer (keeps CSP script-src strictly 'self') -->
     <script src="/theme-init.js"></script>
 
-    <!-- Structured Data (JSON-LD) — no fake AggregateRating -->
+    <!-- Structured Data (JSON-LD) — verified Person and Service schema, no fake ratings -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -85,13 +60,35 @@
             "url": "https://aersews.in/",
             "email": "mailto:chandan.cse.ai@gmail.com",
             "image": "https://aersews.in/images/chandan-800.jpg",
-            "jobTitle": "Freelance App, AI & Web Developer",
+            "jobTitle": "App, AI & Web Developer",
+            "description": "B.Tech CSE (AI) student at Motihari College of Engineering with a diploma in Electrical Engineering, and founder of Buying Prompts. Builds apps, AI tools and websites remotely.",
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Motihari",
               "addressRegion": "Bihar",
               "addressCountry": "IN"
             },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Motihari College of Engineering"
+            },
+            "founder": {
+              "@type": "Organization",
+              "name": "Buying Prompts",
+              "url": "https://buyingprompts.com"
+            },
+            "knowsAbout": [
+              "Flutter",
+              "React",
+              "Next.js",
+              "Node.js",
+              "Kotlin",
+              "Computer Vision",
+              "Machine Learning",
+              "LLM tools",
+              "Web Development",
+              "UI/UX Design"
+            ],
             "sameAs": [
               "https://github.com/aersews",
               "https://in.linkedin.com/in/aersews",
@@ -108,58 +105,44 @@
             "publisher": { "@id": "https://aersews.in/#person" }
           },
           {
-            "@type": "ProfessionalService",
-            "@id": "https://aersews.in/#service",
-            "name": "Chandan Kumar — Software, AI & Web Development",
-            "url": "https://aersews.in/",
+            "@type": "Service",
+            "@id": "https://aersews.in/#service-app",
+            "name": "App development",
+            "serviceType": "Android and web app development",
+            "description": "Android and web apps your customers can actually use (Flutter, React, Next.js, Node.js).",
+            "url": "https://aersews.in/#service-app",
             "provider": { "@id": "https://aersews.in/#person" },
-            "areaServed": ["IN", "Worldwide"],
-            "hasOfferCatalog": {
-              "@type": "OfferCatalog",
-              "name": "Services",
-              "itemListElement": [
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "Mobile and web apps",
-                    "description": "Cross-platform Flutter apps, native Android (Kotlin/Compose), React/Next.js and Node.js/MongoDB web applications."
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "AI and automation",
-                    "description": "Computer vision prototypes, ML models, on-device export (TFLite/ONNX), LLM integrations and Python workflow automation."
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "Websites, online stores and SEO",
-                    "description": "Fast WordPress and custom React/Next.js websites, storefronts and technical SEO."
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "UI/UX and brand design",
-                    "description": "Figma interfaces, responsive layouts, logos, product graphics and ebook design."
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  "itemOffered": {
-                    "@type": "Service",
-                    "name": "Video and YouTube editing",
-                    "description": "Clean edits, captions, thumbnails and channel visuals for creators and product explainers."
-                  }
-                }
-              ]
-            }
+            "areaServed": ["IN", "Worldwide"]
+          },
+          {
+            "@type": "Service",
+            "@id": "https://aersews.in/#service-ai",
+            "name": "AI and automation",
+            "serviceType": "Computer vision, machine learning and automation",
+            "description": "Let software do the looking, sorting and repeating (computer vision, ML, LLM tools, workflows).",
+            "url": "https://aersews.in/#service-ai",
+            "provider": { "@id": "https://aersews.in/#person" },
+            "areaServed": ["IN", "Worldwide"]
+          },
+          {
+            "@type": "Service",
+            "@id": "https://aersews.in/#service-website",
+            "name": "Website or online store",
+            "serviceType": "Website and online store development",
+            "description": "A fast site that explains what you sell and gets you enquiries (websites, online stores, SEO).",
+            "url": "https://aersews.in/#service-website",
+            "provider": { "@id": "https://aersews.in/#person" },
+            "areaServed": ["IN", "Worldwide"]
+          },
+          {
+            "@type": "Service",
+            "@id": "https://aersews.in/#service-design",
+            "name": "UI/UX and brand design",
+            "serviceType": "UI/UX and brand design",
+            "description": "Clean interfaces, layouts, and product design.",
+            "url": "https://aersews.in/#service-design",
+            "provider": { "@id": "https://aersews.in/#person" },
+            "areaServed": ["IN", "Worldwide"]
           }
         ]
       }

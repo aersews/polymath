@@ -1,120 +1,43 @@
-import { useEffect, useRef, useState } from 'react';
-import { PROOF_STRIP } from '../content/credentials';
+import { ArrowUpRight } from 'lucide-react';
+import { PROOF_LINE } from '../content/credentials';
 import { navigate } from '../lib/router';
 
-function CountUpValue({ value }: { value: string }) {
-  const match = /^(\d+)(.*)$/.exec(value);
-  const target = match ? Number(match[1]) : null;
-  const suffix = match ? match[2] : '';
-
-  const spanRef = useRef<HTMLSpanElement | null>(null);
-  const [display, setDisplay] = useState<string>(value);
-
-  useEffect(() => {
-    if (target === null) return;
-    const el = spanRef.current;
-    if (
-      !el ||
-      typeof window === 'undefined' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      typeof IntersectionObserver === 'undefined'
-    ) {
-      return;
-    }
-
-    let rafId = 0;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0]?.isIntersecting) return;
-        observer.disconnect();
-
-        const durationMs = 520;
-        const start = performance.now();
-        const tick = (now: number) => {
-          const progress = Math.min((now - start) / durationMs, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          setDisplay(`${Math.round(target * eased)}${suffix}`);
-          if (progress < 1) {
-            rafId = requestAnimationFrame(tick);
-          } else {
-            setDisplay(value);
-          }
-        };
-        rafId = requestAnimationFrame(tick);
-      },
-      { threshold: 0.4 },
-    );
-
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, [target, suffix, value]);
-
-  return (
-    <span ref={spanRef} className="tabular-nums">
-      {display}
-    </span>
-  );
-}
-
 export function ProofStrip() {
+  if (PROOF_LINE.length === 0) return null;
+
   return (
     <section
-      aria-label="Selected verifiable proof"
+      aria-label="Recognition"
       className="border-b border-[var(--line)] bg-[var(--surface)]"
     >
-      <div className="mx-auto max-w-[1160px] px-5 py-8 sm:px-8">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
-          {PROOF_STRIP.map((item) => {
-            const content = (
-              <>
-                <p className="text-xs font-medium text-[var(--ink-muted)]">
-                  {item.label}
-                </p>
-                <p className="mt-1 font-display text-lg font-semibold text-[var(--ink)] tabular-nums group-hover:text-[var(--accent)] transition-colors">
-                  <CountUpValue value={item.value} />
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
-                  {item.detail}
-                </p>
-              </>
-            );
-
-            if (!item.href) {
-              return <div key={item.label}>{content}</div>;
-            }
-
-            if (item.external) {
-              return (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block focus-visible:outline-offset-4"
-                >
-                  {content}
-                </a>
-              );
-            }
-
-            return (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate(item.href!.startsWith('#') ? `/${item.href}` : item.href!);
-                }}
-                className="group block focus-visible:outline-offset-4"
-              >
-                {content}
-              </a>
-            );
-          })}
-        </div>
+      <div className="mx-auto flex max-w-[1180px] flex-wrap items-center gap-x-8 gap-y-3 px-5 py-5 sm:px-8">
+        {PROOF_LINE.map((item, idx) => (
+          <div key={item.href} className="inline-flex items-center gap-8">
+            <a
+              href={item.href}
+              onClick={(e) => {
+                if (item.external) return;
+                e.preventDefault();
+                navigate(item.href);
+              }}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
+              className="link-underline group inline-flex min-h-[36px] items-center gap-1.5 text-[15px] font-semibold text-[var(--ink)] hover:text-[var(--blue)] transition-colors whitespace-nowrap"
+            >
+              <span>{item.label}</span>
+              <ArrowUpRight
+                className="h-4 w-4 text-[var(--blue)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
+            {idx < PROOF_LINE.length - 1 && (
+              <span
+                className="hidden h-4 w-px bg-[var(--line-strong)] sm:inline-block"
+                aria-hidden="true"
+              />
+            )}
+          </div>
+        ))}
       </div>
     </section>
   );

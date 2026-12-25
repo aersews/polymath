@@ -8,7 +8,7 @@ if (!fs.existsSync(BASE_HTML_PATH)) {
   throw new Error('dist/index.html not found. Run vite build first.');
 }
 
-// 1. Strip private AI Studio upload folder (Master Profile .md & raw 500 KB JPEG) from dist/
+// 1. Strip private AI Studio upload folder (Master Profile .md & raw JPEG) from dist/
 const uploadedAssetsDir = path.join(DIST_DIR, 'assets', 'aistudio');
 if (fs.existsSync(uploadedAssetsDir)) {
   fs.rmSync(uploadedAssetsDir, { recursive: true, force: true });
@@ -97,27 +97,49 @@ function replaceMeta(html, { title, description, canonical, ogImage, ogImageAlt,
   return out;
 }
 
-// 2. Pre-render crawler-readable home page shell inside dist/index.html
-const homeFallback = `<main style="max-width:960px;margin:0 auto;padding:48px 20px;font-family:sans-serif">
-  <h1>I build apps, AI tools and websites for founders and businesses.</h1>
-  <p>Chandan Kumar (aersews) — Motihari, Bihar, India. Freelance AI developer, Flutter developer in India, computer vision developer in Bihar, and website developer for startups. Fixed-scope packages, quote within 24 hours.</p>
-  <h2>Services</h2>
+// 2. Pre-render crawler-readable home page HTML inside dist/index.html
+const homeFallback = `<main style="max-width:960px;margin:0 auto;padding:48px 20px;font-family:sans-serif;color:#12161C">
+  <h1>Your idea, built into a working product.</h1>
+  <p>I'm Chandan. I build apps, AI tools and websites for founders and businesses. Tell me what you need and get a fixed-scope quote within 24 hours.</p>
+  <p>
+    <a href="/work/crack-detection">NCACE-2026 Best Paper</a> ·
+    <a href="/work/drishti-mitra">Startup Bihar final round</a> ·
+    <a href="/work/seebetter">Seva First finalist</a>
+  </p>
+  <h2>Selected work</h2>
   <ul>
-    <li>Mobile and web apps (Flutter, React, Next.js, Node.js)</li>
-    <li>AI and automation (computer vision, ML models, LLM tools, workflow automation)</li>
-    <li>Websites, online stores and SEO</li>
-    <li>UI/UX and brand design</li>
-    <li>Video and YouTube editing</li>
+    <li><a href="/work/drishti-mitra">Drishti Mitra</a> — Offline assistive Android prototype. Prototype only; no clinical or field validation claimed.</li>
+    <li><a href="/work/seebetter">SeeBetter</a> — Diabetic retinopathy screening prototype. Internal evaluation only (APTOS n = 732, AUC 0.979); not clinically validated.</li>
+    <li><a href="/work/crack-detection">Concrete Crack Detection</a> — NCACE-2026 Best Paper comparing MobileNetV2, TinyCNN, and EfficientNetB0. Later self-audit identified possible train/test split overlap.</li>
+    <li><a href="/work/langwizz">Langwizz</a> — Flutter language-learning app with Node.js/MongoDB backend. Working build only; not on app stores.</li>
+    <li><a href="/work/startup-junction">Startup Junction</a> — Live React, TypeScript, Firebase and Gemini API web platform at startup-junction.in.</li>
   </ul>
-  <h2>Selected Case Studies</h2>
+  <h2>See what I build</h2>
+  <p>Try a lightweight on-device object detector powered by MediaPipe and EfficientDet-Lite with optional English or Hindi speech and live captions. Your camera stays on your device. Want AI like this in your product? <a href="/#contact">Get a quote</a>.</p>
+  <h2>What do you need?</h2>
   <ul>
-    <li><a href="/work/drishti-mitra">Drishti Mitra — Offline assistive Android prototype</a></li>
-    <li><a href="/work/seebetter">SeeBetter — Diabetic retinopathy screening prototype (internal evaluation only)</a></li>
-    <li><a href="/work/langwizz">Langwizz — Flutter language-learning app</a></li>
-    <li><a href="/work/startup-junction">Startup Junction — Student founder web platform</a></li>
-    <li><a href="/work/crack-detection">Concrete Crack Detection — NCACE-2026 Best Paper</a></li>
+    <li><strong>An app:</strong> Android and web apps your customers can actually use (Flutter, React, Next.js, Node.js).</li>
+    <li><strong>AI and automation:</strong> Let software do the looking, sorting and repeating (computer vision, ML, LLM tools, workflows).</li>
+    <li><strong>A website or store:</strong> A fast site that explains what you sell and gets you enquiries (websites, online stores, SEO).</li>
+    <li>Also: UI/UX and brand design.</li>
   </ul>
-  <p>Contact: <a href="mailto:chandan.cse.ai@gmail.com">chandan.cse.ai@gmail.com</a></p>
+  <h2>How it works</h2>
+  <ol>
+    <li>You tell me the problem.</li>
+    <li>I send a fixed scope and quote within 24 hours.</li>
+    <li>I build and show you progress.</li>
+    <li>We test and launch.</li>
+  </ol>
+  <h2>Packages</h2>
+  <ul>
+    <li>Website — Quoted to your scope</li>
+    <li>App — Quoted to your scope</li>
+    <li>AI tool — Quoted to your scope</li>
+  </ul>
+  <h2>About</h2>
+  <p>I'm a B.Tech CSE (AI) student at Motihari College of Engineering with a diploma in Electrical Engineering, and the founder of Buying Prompts, an AI prompt marketplace running since 2023.</p>
+  <h2>Contact</h2>
+  <p>Tell me what you're trying to build. Email: <a href="mailto:chandan.cse.ai@gmail.com">chandan.cse.ai@gmail.com</a></p>
 </main>`;
 
 fs.writeFileSync(
@@ -125,7 +147,7 @@ fs.writeFileSync(
   replaceMeta(baseHtml, {
     title: 'Chandan Kumar — App, AI & Web Developer | aersews.in',
     description:
-      'Chandan Kumar (aersews) — freelance AI developer, Flutter developer in India, computer vision developer in Bihar, and website developer for startups.',
+      'I build apps, AI tools and websites for founders and businesses. Tell me what you need and get a fixed-scope quote within 24 hours.',
     canonical: 'https://aersews.in/',
     ogImage: 'https://aersews.in/og/home.png',
     ogImageAlt: 'Chandan Kumar — App, AI and Web Developer (aersews.in)',
@@ -139,22 +161,36 @@ const CASE_ROUTES = [
     slug: 'drishti-mitra',
     title: 'Drishti Mitra Case Study — Offline Assistive Android App | Chandan Kumar',
     description:
-      'Voice-first offline Android assistive prototype in Kotlin, Jetpack Compose and CameraX with Hindi and English speech. Startup Bihar final round.',
-    heading: 'Drishti Mitra',
+      'Spoken help for blind and low-vision users, without the internet. Offline Android prototype in Kotlin, Jetpack Compose and CameraX with Hindi and English speech.',
+    heading: 'Spoken help for blind and low-vision users, without the internet.',
+    projectName: 'Drishti Mitra',
     summary:
-      'Offline, voice-first assistive Android prototype for blind and low-vision users. Built with Kotlin, Jetpack Compose, CameraX, EfficientDet-Lite2, OCR, and face recognition with Hindi and English speech.',
-    limitation: 'Prototype only. No public users, downloads, benchmark accuracy claims, or clinical/field validation are claimed.',
+      'Offline, voice-first assistive Android prototype in Kotlin, Jetpack Compose, and CameraX for object detection, text reading, and face recognition with Hindi and English speech.',
+    limitation: 'Working prototype, not validated in the field. No public users, downloads, benchmark accuracy claims, or clinical validation are claimed.',
     type: 'SoftwareSourceCode',
   },
   {
     slug: 'seebetter',
     title: 'SeeBetter Case Study — Retinal Screening Prototype | Chandan Kumar',
     description:
-      'Diabetic retinopathy screening prototype using EfficientNet-B3 with ONNX export. Internal APTOS test (n=732, AUC 0.979). Not clinically validated.',
-    heading: 'SeeBetter',
+      'Early screening support for diabetic eye disease. EfficientNet-B3 with an image-quality check exported to ONNX and MATLAB/Simulink. Not clinically validated.',
+    heading: 'Early screening support for diabetic eye disease.',
+    projectName: 'SeeBetter',
     summary:
-      'Diabetic retinopathy screening prototype pairing EfficientNet-B3 with a heuristic image-quality gate, exported to ONNX and MATLAB/Simulink. Seva First finalist.',
-    limitation: 'Prototype, internal evaluation only (APTOS n = 732, AUC 0.979), not clinically validated, and not a medical device.',
+      'EfficientNet-B3 diabetic retinopathy screening prototype with an image-quality check, exported to ONNX and MATLAB/Simulink. Seva First finalist.',
+    limitation: 'Prototype; internal APTOS test (n = 732, AUC 0.979); not clinically validated; not a medical device.',
+    type: 'ScholarlyArticle',
+  },
+  {
+    slug: 'crack-detection',
+    title: 'Concrete Crack Detection Research — NCACE-2026 Best Paper | Chandan Kumar',
+    description:
+      'Finding cracks in concrete from photos. NCACE-2026 Best Paper (March 2026) comparing MobileNetV2, a small custom CNN and EfficientNetB0 on a public 40,000-image dataset, with self-audit notes.',
+    heading: 'Finding cracks in concrete from photos.',
+    projectName: 'Concrete Crack Detection',
+    summary:
+      'NCACE-2026 Best Paper (March 2026, Paper ID 913, Certificate NCACE-2026/BPA/9) comparing MobileNetV2, a small custom CNN, and EfficientNetB0 on a public 40,000-image dataset.',
+    limitation: 'A later self-audit found possible train/test overlap in the original setup. Follow-up SDNET2018 work is kept strictly separate.',
     type: 'ScholarlyArticle',
   },
   {
@@ -163,6 +199,7 @@ const CASE_ROUTES = [
     description:
       'Cross-platform Flutter language-learning app with BLoC, Socket.IO, WebRTC, Firebase push and a Node.js/Express/MongoDB backend. Working build.',
     heading: 'Langwizz',
+    projectName: 'Langwizz',
     summary:
       'Cross-platform Flutter and Dart language-learning app (BLoC, GoRouter, Hive, Socket.IO, WebRTC, Firebase push) paired with a Node.js, Express, and MongoDB backend.',
     limitation: 'Working build only — not published on Play Store or App Store. No public user counts or revenue claimed.',
@@ -174,21 +211,11 @@ const CASE_ROUTES = [
     description:
       'Web platform built with React, TypeScript, Vite, Firebase and Gemini API for engineering students exploring startups, ideas and collaborators.',
     heading: 'Startup Junction',
+    projectName: 'Startup Junction',
     summary:
       'Web platform at startup-junction.in helping engineering students explore startup opportunities, ideas, and collaborators using React, TypeScript, Vite, Firebase, and Gemini API.',
     limitation: 'Early student platform with no revenue, paying clients, or public user counts claimed.',
     type: 'WebApplication',
-  },
-  {
-    slug: 'crack-detection',
-    title: 'Concrete Crack Detection Research — NCACE-2026 Best Paper | Chandan Kumar',
-    description:
-      'NCACE-2026 Best Paper comparing MobileNetV2 (99.68%, 2.43M params, 70.7 ms CPU), custom TinyCNN (0.10M, 99.07%) and EfficientNetB0 with honest audit notes.',
-    heading: 'Concrete Crack Detection Research',
-    summary:
-      'NCACE-2026 Best Paper Award (March 2026, Paper ID 913, Certificate NCACE-2026/BPA/9) comparing MobileNetV2, custom TinyCNN (0.10M parameters), and EfficientNetB0 on a 40,000-image public dataset.',
-    limitation: 'Later self-audit identified possible train/test split overlap in the original setup. Follow-up SDNET2018 nested-CV work is kept strictly separate.',
-    type: 'ScholarlyArticle',
   },
 ];
 
@@ -198,18 +225,21 @@ for (const route of CASE_ROUTES) {
   const canonical = `https://aersews.in/work/${route.slug}`;
   const ogImage = `https://aersews.in/og/${route.slug}.png`;
 
-  const fallbackHtml = `<main style="max-width:860px;margin:0 auto;padding:48px 20px;font-family:sans-serif">
+  const fallbackHtml = `<main style="max-width:860px;margin:0 auto;padding:48px 20px;font-family:sans-serif;color:#12161C">
   <p><a href="/">← Chandan Kumar (aersews.in)</a></p>
+  <p>${escapeHtml(route.projectName)}</p>
   <h1>${escapeHtml(route.heading)}</h1>
   <p>${escapeHtml(route.summary)}</p>
-  <p><strong>Status &amp; limitations:</strong> ${escapeHtml(route.limitation)}</p>
-  <p>Contact: <a href="mailto:chandan.cse.ai@gmail.com">chandan.cse.ai@gmail.com</a></p>
+  <h2>Status and limits</h2>
+  <p>${escapeHtml(route.limitation)}</p>
+  <h2>Need something like this?</h2>
+  <p><a href="/#contact">Get a quote</a> · Email: <a href="mailto:chandan.cse.ai@gmail.com">chandan.cse.ai@gmail.com</a></p>
 </main>`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': route.type,
-    name: route.heading,
+    name: route.projectName,
     headline: route.title,
     description: route.description,
     url: canonical,
@@ -224,7 +254,7 @@ for (const route of CASE_ROUTES) {
       description: route.description,
       canonical,
       ogImage,
-      ogImageAlt: `${route.heading} — Case Study by Chandan Kumar`,
+      ogImageAlt: `${route.projectName} — Case Study by Chandan Kumar`,
       ogType: 'article',
       extraJsonLd: jsonLd,
       fallbackHtml,
@@ -240,7 +270,7 @@ const notFoundHtml = replaceMeta(baseHtml, {
   canonical: 'https://aersews.in/404',
   ogImage: 'https://aersews.in/og/home.png',
   ogImageAlt: 'aersews.in — Page not found',
-  fallbackHtml: `<main style="max-width:720px;margin:0 auto;padding:64px 20px;font-family:sans-serif">
+  fallbackHtml: `<main style="max-width:720px;margin:0 auto;padding:64px 20px;font-family:sans-serif;color:#12161C">
   <h1>Page not found</h1>
   <p>That link does not exist on aersews.in. <a href="/">Return to the home page</a>.</p>
 </main>`,

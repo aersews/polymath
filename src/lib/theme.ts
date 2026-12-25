@@ -11,7 +11,7 @@ export function getInitialTheme(): Theme {
     if (stored === 'dark' || stored === 'light') {
       return stored;
     }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return 'light';
   } catch {
     return 'light';
   }

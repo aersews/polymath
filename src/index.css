@@ -2,81 +2,48 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Self-hosted subset variable fonts (woff2, zero external requests) */
-@font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("/fonts/fraunces-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Plus Jakarta Sans";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 400 500;
-  font-display: swap;
-  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 @theme {
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
   :root {
-    --bg: #faf9f6;
-    --surface: #ffffff;
-    --surface-subtle: #f2f0eb;
-    --ink: #17191c;
-    --ink-secondary: #434850;
-    --ink-muted: #5d636e;
-    --line: #e2dfd7;
-    --line-strong: #c9c4b8;
-    --accent: #0f5c5c;
-    --accent-hover: #0b4747;
-    --accent-soft: #e6f0f0;
-    --accent-ink: #ffffff;
+    --bg: #F4F6F5;
+    --surface: #FFFFFF;
+    --surface-subtle: #EAEFED;
+    --ink: #12161C;
+    --ink-secondary: #2F3842;
+    --ink-muted: #55606B;
+    --line: #D4DBD8;
+    --line-strong: #7C878C;
+    --blue: #1F3A93;
+    --blue-hover: #172D73;
+    --blue-soft: #E9EDF7;
+    --yellow: #F2B705;
+    --yellow-hover: #DDA600;
+    --yellow-ink: #12161C;
     --radius-sm: 6px;
     --radius-md: 10px;
-    --radius-lg: 14px;
-    --shadow-subtle: 0 1px 2px rgba(23, 25, 28, 0.04), 0 6px 18px rgba(23, 25, 28, 0.04);
     color-scheme: light;
   }
 
   .dark {
-    --bg: #111315;
-    --surface: #181b1f;
-    --surface-subtle: #1f2329;
-    --ink: #f1f3f5;
-    --ink-secondary: #c0c6d0;
-    --ink-muted: #939ba8;
-    --line: #282d35;
-    --line-strong: #3b424d;
-    --accent: #56b3b3;
-    --accent-hover: #6fc4c4;
-    --accent-soft: #172b2b;
-    --accent-ink: #0c1616;
-    --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.22);
+    --bg: #0F1318;
+    --surface: #161C24;
+    --surface-subtle: #1D242E;
+    --ink: #EDF1F3;
+    --ink-secondary: #C6D0D9;
+    --ink-muted: #98A4B0;
+    --line: #252E3A;
+    --line-strong: #617184;
+    --blue: #8FA8FF;
+    --blue-hover: #AFC1FF;
+    --blue-soft: #1B2436;
+    --yellow: #F2B705;
+    --yellow-hover: #FFCA2C;
+    --yellow-ink: #12161C;
     color-scheme: dark;
   }
 
@@ -87,6 +54,7 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 80px;
   }
 
   body {
@@ -94,7 +62,7 @@
     color: var(--ink);
     font-size: 1rem;
     line-height: 1.65;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   .dark body {
@@ -103,64 +71,149 @@
 
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     font-family: var(--font-display);
     text-wrap: balance;
     color: var(--ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--blue);
     outline-offset: 3px;
     border-radius: 4px;
   }
 
   ::selection {
-    background-color: var(--accent-soft);
-    color: var(--accent);
+    background-color: var(--yellow);
+    color: var(--yellow-ink);
   }
 }
 
-/* Fluid typographic scale */
+/* Type scale — large left-aligned headings, readable body measure */
 .type-display {
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 4.2vw, 3.5rem);
-  line-height: 1.08;
-  letter-spacing: -0.028em;
-  font-weight: 600;
-  font-variation-settings: "opsz" 72;
+  font-size: clamp(2.4rem, 5.2vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-weight: 700;
 }
 
 .type-h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
-  line-height: 1.18;
-  letter-spacing: -0.022em;
-  font-weight: 600;
-  font-variation-settings: "opsz" 48;
+  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 700;
 }
 
 .type-h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
-  line-height: 1.28;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   font-weight: 600;
-  font-variation-settings: "opsz" 32;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Lightweight CSS-only hero atmospheric wash (replaces WebGL / three.js) */
-.hero-wash {
-  background-image:
-    radial-gradient(60% 55% at 82% 24%, color-mix(in srgb, var(--accent) 9%, transparent) 0%, transparent 72%),
-    radial-gradient(45% 45% at 15% 12%, color-mix(in srgb, var(--accent) 5%, transparent) 0%, transparent 70%);
+/* Camera viewfinder motif — yellow strictly for brackets and primary buttons */
+.vf-frame {
+  position: relative;
 }
 
-/* Subtle animated underline for navigation and text links */
+.vf-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--yellow);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+}
+
+.vf-corner-tl {
+  top: 10px;
+  left: 10px;
+  border-top-width: 3px;
+  border-left-width: 3px;
+}
+
+.vf-corner-tr {
+  top: 10px;
+  right: 10px;
+  border-top-width: 3px;
+  border-right-width: 3px;
+}
+
+.vf-corner-bl {
+  bottom: 10px;
+  left: 10px;
+  border-bottom-width: 3px;
+  border-left-width: 3px;
+}
+
+.vf-corner-br {
+  bottom: 10px;
+  right: 10px;
+  border-bottom-width: 3px;
+  border-right-width: 3px;
+}
+
+.vf-frame-outer .vf-corner-tl {
+  top: -1px;
+  left: -1px;
+}
+
+.vf-frame-outer .vf-corner-tr {
+  top: -1px;
+  right: -1px;
+}
+
+.vf-frame-outer .vf-corner-bl {
+  bottom: -1px;
+  left: -1px;
+}
+
+.vf-frame-outer .vf-corner-br {
+  bottom: -1px;
+  right: -1px;
+}
+
+/* Bring the subject gently into focus on hover / keyboard focus */
+.group:hover .vf-corner-tl,
+.group:focus-visible .vf-corner-tl,
+.vf-interactive:hover .vf-corner-tl,
+.vf-interactive:focus-within .vf-corner-tl {
+  transform: translate(5px, 5px);
+}
+
+.group:hover .vf-corner-tr,
+.group:focus-visible .vf-corner-tr,
+.vf-interactive:hover .vf-corner-tr,
+.vf-interactive:focus-within .vf-corner-tr {
+  transform: translate(-5px, 5px);
+}
+
+.group:hover .vf-corner-bl,
+.group:focus-visible .vf-corner-bl,
+.vf-interactive:hover .vf-corner-bl,
+.vf-interactive:focus-within .vf-corner-bl {
+  transform: translate(5px, -5px);
+}
+
+.group:hover .vf-corner-br,
+.group:focus-visible .vf-corner-br,
+.vf-interactive:hover .vf-corner-br,
+.vf-interactive:focus-within .vf-corner-br {
+  transform: translate(-5px, -5px);
+}
+
+/* Subtle animated underline for text links */
 .link-underline {
   position: relative;
   text-decoration: none;
@@ -172,11 +225,11 @@
   left: 0;
   right: 0;
   bottom: -2px;
-  height: 1px;
+  height: 1.5px;
   background-color: currentColor;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .link-underline:hover::after,
@@ -184,13 +237,62 @@
   transform: scaleX(1);
 }
 
-/* Compositor-only subtle button/card lift */
-.hover-lift {
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
+/* Primary tactile yellow button (always ink text) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--yellow);
+  color: var(--yellow-ink);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.hover-lift:hover {
-  transform: translateY(-2px);
+.btn-primary:hover {
+  background-color: var(--yellow-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--blue);
+  color: var(--blue);
 }
 
 /* Accessible skip link */
@@ -198,118 +300,59 @@
   position: absolute;
   left: 16px;
   top: -80px;
-  z-index: 60;
-  background-color: var(--accent);
-  color: var(--accent-ink);
+  z-index: 100;
+  background: var(--yellow);
+  color: var(--yellow-ink);
   padding: 10px 16px;
   border-radius: var(--radius-sm);
   font-size: 0.875rem;
-  font-weight: 600;
-  transition: top 0.15s ease;
+  font-weight: 700;
+  transition: top 150ms ease;
 }
 
 .skip-link:focus {
   top: 12px;
 }
 
-/* Compositor-only hero stagger (portrait remains opacity:1 for fast LCP) */
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+/* Safe-area bottom padding helper for mobile sticky bar */
+.pb-mobile-bar {
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
 }
 
-.hero-stagger {
-  animation: hero-rise 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.hero-delay-1 {
-  animation-delay: 0.05s;
-}
-
-.hero-delay-2 {
-  animation-delay: 0.11s;
-}
-
-.hero-delay-3 {
-  animation-delay: 0.16s;
-}
-
-/* Subtle offscreen-pausable hero SVG ambient drift (transform only) */
-@keyframes ambient-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(8px, -6px, 0);
+@media (min-width: 768px) {
+  .pb-mobile-bar {
+    padding-bottom: 0;
   }
 }
 
-.hero-ambient {
-  animation: ambient-drift 16s ease-in-out infinite;
-  will-change: transform;
+/* Cross-document & same-document View Transitions (progressive enhancement) */
+@view-transition {
+  navigation: auto;
 }
 
-.hero-ambient.motion-paused {
-  animation-play-state: paused;
-}
-
-/* Scroll reveal (visible by default if JS hasn't opted into hidden) */
-.reveal {
-  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal-hidden {
-  opacity: 0;
-  transform: translate3d(0, 14px, 0);
-}
-
-.reveal-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-/* View Transitions API smooth page cross-fade between home & case studies */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.22s;
+  animation-duration: 220ms;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Reduced motion compliance */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+::view-transition-group(*) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
 
+/* Strict reduced-motion support */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .hero-stagger,
-  .reveal-hidden {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-  }
-
-  .hero-ambient {
-    animation: none !important;
-  }
-
-  .hover-lift:hover {
-    transform: none;
+    animation-duration: 0.01ms !important;
   }
 }

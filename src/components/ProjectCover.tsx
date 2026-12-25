@@ -1,76 +1,90 @@
+import { useState } from 'react';
 import type { CaseStudy } from '../content/types';
+import { ViewfinderCorners } from './ViewfinderCorners';
 
 interface ProjectCoverProps {
-  study: Pick<CaseStudy, 'index' | 'title' | 'category' | 'status' | 'coverMotif' | 'coverCaption'>;
-  size?: 'card' | 'detail';
+  study: Pick<
+    CaseStudy,
+    | 'slug'
+    | 'index'
+    | 'title'
+    | 'category'
+    | 'status'
+    | 'coverMotif'
+    | 'coverCaption'
+    | 'screenshot'
+    | 'screenshotAlt'
+  >;
+  size?: 'feature' | 'detail';
+  transitionName?: string;
 }
 
-function CoverMotif({ motif }: { motif: CaseStudy['coverMotif'] }) {
+function FocusDiagram({ motif }: { motif: CaseStudy['coverMotif'] }) {
   switch (motif) {
     case 'waves':
       return (
-        <svg viewBox="0 0 400 220" className="h-full w-full" aria-hidden="true">
-          <g fill="none" stroke="currentColor" strokeWidth="1" opacity="0.22">
-            <path d="M-20 140 Q80 80 180 130 T420 110" />
-            <path d="M-20 160 Q80 100 180 150 T420 130" />
-            <path d="M-20 180 Q80 120 180 170 T420 150" />
-            <circle cx="315" cy="70" r="34" />
-            <circle cx="315" cy="70" r="56" opacity="0.6" />
+        <svg viewBox="0 0 420 260" className="h-full w-full" aria-hidden="true">
+          <g fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.24">
+            <path d="M-10 155 Q95 95 210 145 T430 125" />
+            <path d="M-10 180 Q95 120 210 170 T430 150" />
+            <path d="M-10 205 Q95 145 210 195 T430 175" />
+            <circle cx="315" cy="84" r="32" />
+            <circle cx="315" cy="84" r="54" strokeDasharray="4 5" />
           </g>
         </svg>
       );
     case 'grid':
       return (
-        <svg viewBox="0 0 400 220" className="h-full w-full" aria-hidden="true">
-          <g fill="none" stroke="currentColor" strokeWidth="1" opacity="0.2">
+        <svg viewBox="0 0 420 260" className="h-full w-full" aria-hidden="true">
+          <g fill="none" stroke="currentColor" strokeWidth="1.1" opacity="0.22">
             {Array.from({ length: 7 }).map((_, i) => (
-              <line key={`v${i}`} x1={60 + i * 46} y1={24} x2={60 + i * 46} y2={196} />
+              <line key={`v${i}`} x1={54 + i * 52} y1={28} x2={54 + i * 52} y2={232} />
             ))}
             {Array.from({ length: 5 }).map((_, i) => (
-              <line key={`h${i}`} x1={40} y1={32 + i * 40} x2={360} y2={32 + i * 40} />
+              <line key={`h${i}`} x1={32} y1={42 + i * 44} x2={388} y2={42 + i * 44} />
             ))}
-            <circle cx="244" cy="112" r="44" opacity="0.9" />
-            <circle cx="244" cy="112" r="14" opacity="0.9" />
-          </g>
-        </svg>
-      );
-    case 'nodes':
-      return (
-        <svg viewBox="0 0 400 220" className="h-full w-full" aria-hidden="true">
-          <g fill="none" stroke="currentColor" strokeWidth="1" opacity="0.22">
-            <line x1="90" y1="70" x2="210" y2="55" />
-            <line x1="210" y1="55" x2="315" y2="110" />
-            <line x1="90" y1="70" x2="150" y2="155" />
-            <line x1="150" y1="155" x2="210" y2="55" />
-            <line x1="150" y1="155" x2="315" y2="110" />
-            <line x1="210" y1="55" x2="265" y2="170" />
-            <circle cx="90" cy="70" r="10" />
-            <circle cx="210" cy="55" r="14" />
-            <circle cx="315" cy="110" r="10" />
-            <circle cx="150" cy="155" r="12" />
-            <circle cx="265" cy="170" r="8" />
-          </g>
-        </svg>
-      );
-    case 'layers':
-      return (
-        <svg viewBox="0 0 400 220" className="h-full w-full" aria-hidden="true">
-          <g fill="none" stroke="currentColor" strokeWidth="1" opacity="0.22">
-            <rect x="78" y="42" width="180" height="106" rx="6" />
-            <rect x="114" y="62" width="180" height="106" rx="6" />
-            <rect x="150" y="82" width="180" height="106" rx="6" />
+            <circle cx="262" cy="130" r="46" opacity="0.9" />
+            <circle cx="262" cy="130" r="14" opacity="0.9" />
           </g>
         </svg>
       );
     case 'mesh':
       return (
-        <svg viewBox="0 0 400 220" className="h-full w-full" aria-hidden="true">
-          <g fill="none" stroke="currentColor" strokeWidth="1" opacity="0.22">
-            <path d="M50 185 L120 75 L205 145 L285 52 L355 160" />
-            <path d="M50 140 L145 120 L225 65 L310 135 L365 88" />
-            <path d="M85 45 L180 185 L270 115 L340 190" />
-            <line x1="120" y1="75" x2="225" y2="65" />
-            <line x1="205" y1="145" x2="310" y2="135" />
+        <svg viewBox="0 0 420 260" className="h-full w-full" aria-hidden="true">
+          <g fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.24">
+            <path d="M40 215 L125 82 L215 162 L305 56 L385 184" />
+            <path d="M40 164 L152 136 L242 74 L330 156 L390 102" />
+            <path d="M90 50 L185 215 L286 128 L360 220" />
+            <line x1="125" y1="82" x2="242" y2="74" />
+            <line x1="215" y1="162" x2="330" y2="156" />
+          </g>
+        </svg>
+      );
+    case 'nodes':
+      return (
+        <svg viewBox="0 0 420 260" className="h-full w-full" aria-hidden="true">
+          <g fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.24">
+            <line x1="88" y1="84" x2="215" y2="62" />
+            <line x1="215" y1="62" x2="335" y2="128" />
+            <line x1="88" y1="84" x2="154" y2="180" />
+            <line x1="154" y1="180" x2="215" y2="62" />
+            <line x1="154" y1="180" x2="335" y2="128" />
+            <line x1="215" y1="62" x2="275" y2="205" />
+            <circle cx="88" cy="84" r="11" />
+            <circle cx="215" cy="62" r="15" />
+            <circle cx="335" cy="128" r="11" />
+            <circle cx="154" cy="180" r="13" />
+            <circle cx="275" cy="205" r="9" />
+          </g>
+        </svg>
+      );
+    case 'layers':
+      return (
+        <svg viewBox="0 0 420 260" className="h-full w-full" aria-hidden="true">
+          <g fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.24">
+            <rect x="68" y="46" width="196" height="118" rx="6" />
+            <rect x="112" y="72" width="196" height="118" rx="6" />
+            <rect x="156" y="98" width="196" height="118" rx="6" />
           </g>
         </svg>
       );
@@ -78,24 +92,53 @@ function CoverMotif({ motif }: { motif: CaseStudy['coverMotif'] }) {
 }
 
 /**
- * Honest editorial cover frame for case studies without polished screenshots yet.
- * Deliberately avoids drawing fake app UIs or fake dashboards.
+ * Renders a real project screenshot when provided in the data file,
+ * or a calm camera-viewfinder frame pending real screenshots (no fake UIs).
  */
-export function ProjectCover({ study, size = 'card' }: ProjectCoverProps) {
-  const heightClass = size === 'detail' ? 'aspect-[16/8]' : 'aspect-[16/10]';
+export function ProjectCover({
+  study,
+  size = 'feature',
+  transitionName,
+}: ProjectCoverProps) {
+  const [imageError, setImageError] = useState(false);
+  const aspectClass = size === 'detail' ? 'aspect-[16/9]' : 'aspect-[16/10]';
+  const vtStyle = transitionName ? { viewTransitionName: transitionName } : undefined;
+
+  if (study.screenshot && !imageError) {
+    return (
+      <div
+        style={vtStyle}
+        className={`vf-frame ${aspectClass} w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--surface-subtle)]`}
+      >
+        <ViewfinderCorners />
+        <img
+          src={study.screenshot}
+          alt={study.screenshotAlt || `${study.title} screenshot`}
+          loading={size === 'detail' ? 'eager' : 'lazy'}
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onError={() => setImageError(true)}
+          className="h-full w-full object-cover"
+        />
+      </div>
+    );
+  }
 
   return (
     <div
-      className={`relative ${heightClass} w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--surface-subtle)] p-5 sm:p-6 flex flex-col justify-between`}
+      style={vtStyle}
+      className={`vf-frame ${aspectClass} flex w-full flex-col justify-between overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--surface-subtle)] p-6 sm:p-8`}
       role="img"
       aria-label={study.coverCaption}
     >
-      <div className="pointer-events-none absolute inset-0 text-[var(--accent)]">
-        <CoverMotif motif={study.coverMotif} />
+      <ViewfinderCorners />
+
+      <div className="pointer-events-none absolute inset-0 text-[var(--blue)]">
+        <FocusDiagram motif={study.coverMotif} />
       </div>
 
-      <div className="relative flex items-center justify-between gap-4 text-xs text-[var(--ink-muted)]">
-        <span className="font-mono tabular-nums">{study.index}</span>
+      <div className="relative flex items-center justify-between gap-4 text-sm text-[var(--ink-muted)]">
+        <span className="tabular-nums font-medium">{study.index}</span>
         <span>{study.status}</span>
       </div>
 
@@ -103,16 +146,16 @@ export function ProjectCover({ study, size = 'card' }: ProjectCoverProps) {
         <p
           className={
             size === 'detail'
-              ? 'font-display text-2xl font-semibold tracking-tight text-[var(--ink)] sm:text-3xl'
-              : 'font-display text-xl font-semibold tracking-tight text-[var(--ink)] sm:text-2xl'
+              ? 'font-display text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl'
+              : 'font-display text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl'
           }
         >
           {study.title}
         </p>
-        <p className="mt-1 text-xs text-[var(--ink-muted)]">
+        <p className="mt-1.5 text-sm text-[var(--ink-muted)]">
           {study.coverMotif === 'mesh'
-            ? 'Paper figure preview coming soon'
-            : 'Screenshot coming soon'}
+            ? 'Paper figure pending'
+            : 'Screenshot pending'}
         </p>
       </div>
     </div>

@@ -4,11 +4,12 @@ export const seebetter: CaseStudy = {
   slug: 'seebetter',
   index: '02',
   title: 'SeeBetter',
-  subtitle: 'Diabetic retinopathy screening prototype (internal evaluation only)',
+  headline: 'Early screening support for diabetic eye disease.',
+  subtitle: 'EfficientNet-B3 with an image-quality check, exported to ONNX and MATLAB/Simulink.',
   category: 'Computer Vision & Healthcare Research',
   year: '2026',
   status: 'Prototype',
-  statusDetail: 'Prototype · internal evaluation only · not clinically validated',
+  statusDetail: 'Prototype · internal APTOS test (n=732, AUC 0.979) · not clinically validated · not a medical device',
   role: 'ML Developer & Systems Builder',
   stack: [
     'Python',
@@ -19,15 +20,23 @@ export const seebetter: CaseStudy = {
     'MATLAB / Simulink Export',
   ],
   summary:
-    'A diabetic retinopathy screening prototype pairing EfficientNet-B3 with a heuristic image-quality gate, exported to ONNX and MATLAB/Simulink for further evaluation.',
+    'Diabetic retinopathy screening prototype pairing EfficientNet-B3 with an image-quality check, exported to ONNX and MATLAB/Simulink.',
   problem:
     'Low-quality or blurry retinal fundus photos produce unreliable model predictions. Screening prototypes need an upfront image-quality check and transparent, honest evaluation metrics before any clinical study is ever considered.',
   whatIBuilt: [
-    'EfficientNet-B3 classification pipeline trained and evaluated against a locked internal test split of the APTOS dataset (n = 732).',
-    'Heuristic image-quality gate designed to flag unusable captures prior to classification.',
-    'Export pipelines to ONNX and MATLAB/Simulink to support portable inference experiments outside Python notebooks.',
-    'Clear documentation stating evaluation scope, dataset boundaries, and why internal test scores are not clinical validation.',
+    'EfficientNet-B3 classification pipeline trained and evaluated on a locked internal split of the APTOS dataset (n = 732).',
+    'Heuristic image-quality check designed to flag unusable captures prior to classification.',
+    'Export pipelines to ONNX and MATLAB/Simulink for portable inference outside Python notebooks.',
+    'Clear documentation stating dataset boundaries and why internal test scores are not clinical validation.',
   ],
+  keyDecisions: [
+    'Add an upfront image-quality gate before classification so poor or blurry captures are flagged instead of silently scored.',
+    'Export the trained model to ONNX and MATLAB/Simulink to support portable evaluation outside Python notebooks.',
+  ],
+  result:
+    'Internal APTOS locked test set (n = 732): AUC 0.979, QWK 0.90, sensitivity 91.9%, specificity 93.3%. Seva First finalist (not selected beyond the finalist stage).',
+  resultNote:
+    'Internal evaluation only — not clinically validated and not a medical device. Cannot be used for patient diagnosis.',
   metrics: [
     { label: 'Internal test set', value: 'n = 732', note: 'APTOS locked split' },
     { label: 'AUC', value: '0.979', note: 'Internal evaluation only' },
@@ -37,7 +46,7 @@ export const seebetter: CaseStudy = {
   recognition:
     'Seva First finalist (not selected beyond the finalist stage).',
   limitation:
-    'Prototype, internal evaluation only, not clinically validated, and not a medical device. Cannot be used for patient diagnosis, and no real-world clinical deployment exists.',
+    'Prototype; internal APTOS test (n = 732, AUC 0.979); not clinically validated; not a medical device. Cannot be used for patient diagnosis, and no real-world clinical deployment exists.',
   links: [
     {
       label: 'View source on GitHub',
@@ -45,9 +54,10 @@ export const seebetter: CaseStudy = {
       external: true,
     },
   ],
+  enquiryTopic: 'AI tool or automation',
   coverMotif: 'grid',
-  coverCaption: 'SeeBetter — screenshot coming soon',
+  coverCaption: 'SeeBetter — screenshot pending',
   seoTitle: 'SeeBetter Case Study — Retinal Screening Prototype | Chandan Kumar',
   seoDescription:
-    'Diabetic retinopathy screening prototype using EfficientNet-B3 with ONNX export. Internal APTOS test (n=732, AUC 0.979). Not clinically validated.',
+    'Early screening support for diabetic eye disease. EfficientNet-B3 with an image-quality check exported to ONNX and MATLAB/Simulink. Not clinically validated.',
 };

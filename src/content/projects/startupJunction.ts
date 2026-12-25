@@ -2,7 +2,7 @@ import type { CaseStudy } from '../types';
 
 export const startupJunction: CaseStudy = {
   slug: 'startup-junction',
-  index: '04',
+  index: '05',
   title: 'Startup Junction',
   subtitle: 'Web platform connecting engineering students with startup ideas and founders',
   category: 'Web App & Full-Stack',

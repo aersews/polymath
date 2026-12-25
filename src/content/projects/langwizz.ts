@@ -2,7 +2,7 @@ import type { CaseStudy } from '../types';
 
 export const langwizz: CaseStudy = {
   slug: 'langwizz',
-  index: '03',
+  index: '04',
   title: 'Langwizz',
   subtitle: 'Flutter language-learning app with real-time chat and calls',
   category: 'Mobile & Full-Stack App',

@@ -2,43 +2,33 @@ import type { FaqItem } from './types';
 
 export const FAQ_ITEMS: readonly FaqItem[] = [
   {
-    question: 'How do pricing and quotes work?',
+    question: 'What do you need from me to quote?',
     answer:
-      'Every project is quoted as a fixed-scope package within 24 hours of our initial discussion. I do not publish flat rates because an MVP app, a landing page, and a computer vision pipeline have very different scopes.',
+      'A short description of the problem you want to solve, who will use it, any must-have features or reference links, and your target timeline. If you are still figuring things out, we can clarify scope in a brief reply or call.',
   },
   {
-    question: 'What is the typical turnaround time?',
+    question: 'How long will it take?',
     answer:
-      'Video edits typically take 3–7 days. Websites and UI/UX packages take 1–3 weeks. Mobile apps, full-stack builds, and applied AI prototypes typically take 2–8 weeks depending on scope, assets, and data readiness.',
+      'Websites typically take 1–3 weeks. Apps and AI tools typically take 2–8 weeks depending on scope, content, and data readiness. Your exact timeline is confirmed in the written quote before work begins.',
   },
   {
-    question: 'What are your payment terms and revision rounds?',
+    question: 'Who owns the code?',
     answer:
-      '40% advance to start, 30% at the agreed midpoint milestone, and 30% on final delivery. Two revision rounds are included in every quote; extra scope changes are quoted separately before work begins.',
+      'You do. Full source code, design files, and deployment notes are handed over directly to you once the final payment clears. Hosting, domains, and store accounts stay in your name.',
   },
   {
-    question: 'Do I own the source code and project files?',
+    question: 'How do payments work?',
     answer:
-      'Yes. Full source code, Figma/design files, and project documentation are handed over to you after the final payment clears.',
+      '40% advance to start, 30% at the agreed midpoint milestone, and 30% on delivery. Every quote is fixed-scope with two revision rounds included; extra changes outside scope are agreed separately before work starts.',
   },
   {
-    question: 'Do you handle hosting, domains, and deployment?',
+    question: 'What happens after launch?',
     answer:
-      'I help deploy to your own accounts (Vercel, Firebase, Render, MongoDB Atlas, Play Store or your WordPress host) so you stay in full control of billing, keys, and uptime. Ongoing hosting fees are paid directly to the provider by you.',
+      'Bug fixes caused by my code are covered during the handover window. If you want ongoing feature updates, maintenance, or model improvements later, we can agree on a short follow-up scope.',
   },
   {
-    question: 'Do you offer support after delivery?',
+    question: 'Do you work remotely?',
     answer:
-      'Yes. Bug fixes directly caused by my code are addressed during the handover window. For ongoing feature work, maintenance, or model updates after launch, we can agree on a short follow-up scope.',
-  },
-  {
-    question: 'Can you sign an NDA and work with international clients?',
-    answer:
-      'Yes, I can sign a straightforward mutual NDA before reviewing private code or business data. I work comfortably with clients across India and internationally over async email, WhatsApp, and scheduled video calls.',
-  },
-  {
-    question: 'What will you not take on?',
-    answer:
-      'I do not take on deceptive marketing, plagiarised academic submissions, fake reviews/metrics, medical diagnostic deployments without proper clinical validation, or projects that hide critical limitations from end users.',
+      'Yes. I am based in Motihari, Bihar, and work remotely with clients across India and worldwide over email, WhatsApp, and scheduled video calls. I am also happy to sign a simple mutual NDA before reviewing private data.',
   },
 ];

@@ -20,6 +20,8 @@ export interface CaseStudy {
   slug: string;
   index: string;
   title: string;
+  /** Optional editorial headline shown as H1 on /work/<slug>. Falls back to title. */
+  headline?: string;
   subtitle: string;
   category: string;
   year: string;
@@ -30,10 +32,22 @@ export interface CaseStudy {
   summary: string;
   problem: string;
   whatIBuilt: readonly string[];
+  keyDecisions?: readonly string[];
+  result?: string;
+  /** Displayed directly beside results (e.g., audit caveats). */
+  resultNote?: string;
   metrics: readonly ProjectMetric[];
   recognition?: string;
   limitation: string;
   links: readonly ProjectLink[];
+  /** Optional real screenshot path (e.g., "/images/drishti-mitra.webp"). Hidden when unset. */
+  screenshot?: string;
+  screenshotAlt?: string;
+  /** Optional demo video URL (mp4/webm or external link). Hidden when unset. */
+  videoUrl?: string;
+  videoLabel?: string;
+  /** Pre-selected enquiry topic when clicking "Get a quote" on this page. */
+  enquiryTopic?: string;
   coverMotif: 'waves' | 'grid' | 'nodes' | 'layers' | 'mesh';
   coverCaption: string;
   seoTitle: string;
@@ -42,21 +56,26 @@ export interface CaseStudy {
 }
 
 export interface ServiceItem {
-  index: string;
+  id: string;
   title: string;
-  whoItIsFor: string;
-  whatYouGet: string;
-  timeline: string;
-  proof: string;
-  proofSlug?: string;
-  proofHref?: string;
+  description: string;
+  tools: string;
+}
+
+export interface PackageItem {
+  id: 'website' | 'app' | 'ai-tool';
+  name: string;
+  summary: string;
+  included: readonly string[];
+  /** Optional starting price string (e.g. "From ₹25,000"). Shows "Quoted to your scope" when empty. */
+  startingPrice?: string;
+  /** Option label pre-selected in the closing enquiry form */
+  enquiryTopic: string;
 }
 
 export interface ProofItem {
   label: string;
-  value: string;
-  detail: string;
-  href?: string;
+  href: string;
   external?: boolean;
 }
 
@@ -66,28 +85,13 @@ export interface ProcessStep {
   description: string;
 }
 
-export interface EducationEntry {
-  period: string;
-  institution: string;
-  program: string;
-  detail: string;
-}
-
-export interface PublicationEntry {
-  title: string;
-  venue: string;
-  detail: string;
-  statusLabel: string;
-}
-
-export interface AwardEntry {
-  title: string;
-  event: string;
-  year: string;
-  note: string;
-}
-
 export interface FaqItem {
   question: string;
   answer: string;
+}
+
+export interface SocialLink {
+  label: string;
+  href: string;
+  external?: boolean;
 }

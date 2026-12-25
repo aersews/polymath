@@ -2,9 +2,10 @@ import type { CaseStudy } from '../types';
 
 export const crackDetection: CaseStudy = {
   slug: 'crack-detection',
-  index: '05',
+  index: '03',
   title: 'Concrete Crack Detection',
-  subtitle: 'Comparative analysis of lightweight CNNs in low-resource environments',
+  headline: 'Finding cracks in concrete from photos.',
+  subtitle: 'NCACE-2026 Best Paper comparing MobileNetV2, a small custom CNN, and EfficientNetB0.',
   category: 'Applied Research & Edge CV',
   year: '2026',
   status: 'Research paper',
@@ -18,15 +19,23 @@ export const crackDetection: CaseStudy = {
     'TensorFlow / PyTorch',
   ],
   summary:
-    'Award-winning conference paper comparing MobileNetV2, a custom TinyCNN, and EfficientNetB0 for concrete crack detection on constrained hardware.',
+    'NCACE-2026 Best Paper (March 2026) comparing MobileNetV2, a small custom CNN, and EfficientNetB0 on a public 40,000-image concrete crack dataset.',
   problem:
-    'Large deep vision models are impractical to run on low-resource inspection devices or CPUs without GPUs. The study benchmarked compact architectures on both accuracy and CPU inference efficiency.',
+    'Large deep vision models are impractical to run on low-resource inspection devices or CPUs without GPUs. The study compared compact architectures on both classification performance and CPU inference speed.',
   whatIBuilt: [
-    'Evaluated MobileNetV2 (99.68% accuracy, 2.43M parameters, 70.7 ms CPU inference), a custom TinyCNN (99.07% accuracy, 0.10M parameters), and EfficientNetB0 in comparison.',
-    'Trained and evaluated on a 40,000-image public concrete crack dataset.',
+    'Compared MobileNetV2 (2.43M parameters, 70.7 ms CPU inference), a small custom TinyCNN (0.10M parameters), and EfficientNetB0.',
+    'Trained and evaluated on a public 40,000-image concrete crack dataset.',
     'Presented at NCACE-2026 (1st National Conference on Advances in Civil Engineering, Motihari College of Engineering, 13–14 March 2026), Paper ID 913.',
-    'Conducted a later self-audit to inspect data-split integrity rather than blindly defending headline accuracy numbers.',
+    'Ran a later self-audit to inspect data-split integrity rather than blindly defending the original headline figures.',
   ],
+  keyDecisions: [
+    'Benchmark compact models alongside CPU inference speed and parameter count, not accuracy alone, to reflect low-resource inspection hardware.',
+    'Keep later follow-up audit work on SDNET2018 with nested cross-validation strictly separate from the original NCACE-2026 conference results.',
+  ],
+  result:
+    'Best Paper Award at NCACE-2026 (March 2026, Paper ID 913, Certificate NCACE-2026/BPA/9; track: Computing, AI and Digital Innovations). Co-authors: Chandan Kumar, Aayushi Bharti, Vijay Kumar, Nitesh Singh.',
+  resultNote:
+    'A later self-audit found possible train/test overlap in the original setup. Treat the original figures accordingly. Separate follow-up work using SDNET2018 is kept strictly separate and is not merged into these results.',
   metrics: [
     { label: 'MobileNetV2', value: '99.68%', note: '2.43M params · 70.7 ms CPU' },
     { label: 'Custom TinyCNN', value: '99.07%', note: '0.10M params' },
@@ -34,19 +43,20 @@ export const crackDetection: CaseStudy = {
     { label: 'Certificate ID', value: 'NCACE-2026/BPA/9', note: 'Paper ID 913 · March 2026' },
   ],
   recognition:
-    'Best Paper Award — NCACE-2026 (track: Computing, AI and Digital Innovations). Co-authors: Chandan Kumar, Aayushi Bharti, Vijay Kumar, Nitesh Singh.',
+    'Best Paper Award — NCACE-2026 (March 2026). Co-authors: Chandan Kumar, Aayushi Bharti, Vijay Kumar, Nitesh Singh.',
   limitation:
-    'My own later audit found possible train/test split overlap in the original setup. Treat the 99.68% figure accordingly. Separate follow-up audit work using SDNET2018 and nested cross-validation (NICEDT) is kept strictly separate and is not merged into these results.',
+    'A later self-audit found possible train/test overlap in the original setup. Follow-up SDNET2018 nested cross-validation work (NICEDT) is kept strictly separate and is not merged into these results.',
   links: [
     {
       label: 'Request paper details or certificate',
       href: 'mailto:chandan.cse.ai@gmail.com?subject=NCACE-2026%20Crack%20Detection%20Paper%20Inquiry',
     },
   ],
+  enquiryTopic: 'AI tool or automation',
   coverMotif: 'mesh',
-  coverCaption: 'Concrete Crack Detection — figure preview coming soon',
+  coverCaption: 'Concrete Crack Detection — paper figure pending',
   seoTitle: 'Concrete Crack Detection Research — NCACE-2026 Best Paper | Chandan Kumar',
   seoDescription:
-    'NCACE-2026 Best Paper comparing MobileNetV2 (99.68%, 2.43M params, 70.7 ms CPU), custom TinyCNN (0.10M, 99.07%) and EfficientNetB0 with honest audit notes.',
+    'Finding cracks in concrete from photos. NCACE-2026 Best Paper (March 2026) comparing MobileNetV2, a small custom CNN and EfficientNetB0 on a public 40,000-image dataset, with self-audit notes.',
   note: 'Correction: awarded at NCACE-2026 in March 2026 (not 2024 as stated previously), comparing MobileNetV2, custom TinyCNN, and EfficientNetB0.',
 };
